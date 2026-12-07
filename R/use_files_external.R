@@ -39,16 +39,10 @@ use_external_js_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
@@ -79,16 +73,10 @@ use_external_css_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
@@ -171,16 +159,10 @@ use_external_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 

@@ -48,39 +48,21 @@ add_module <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	# Let's start with the checks for the validity of the name
-	check_name_length_is_one(
-		name
-	)
-	check_name_syntax(
-		name
-	)
+	check_name_length_is_one(name)
+	check_name_syntax(name)
 
 	# We now check that:
 	# - The file name has no "mod_" prefix
 	# - The file name has no extension
-	name <- mod_remove(
-		file_path_sans_ext(
-			name
-		)
-	)
+	name <- mod_remove(file_path_sans_ext(name))
 
 	# Performing the creation inside the pkg root
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 
 	# The module creation only works if the R folder
 	# is there
@@ -94,11 +76,7 @@ add_module <- function(
 
 	if (!dir_created) {
 		cat_dir_necessary()
-		return(
-			invisible(
-				FALSE
-			)
-		)
+		return(invisible(FALSE))
 	}
 
 	# Now we build the correct module file name
@@ -112,14 +90,8 @@ add_module <- function(
 	)
 
 	# If the file doesn't exist, we create it
-	if (
-		!fs_file_exists(
-			where
-		)
-	) {
-		fs_file_create(
-			where
-		)
+	if (!fs_file_exists(where)) {
+		fs_file_create(where)
 
 		module_template(
 			name = name,
@@ -128,9 +100,7 @@ add_module <- function(
 			...
 		)
 
-		cat_created(
-			where
-		)
+		cat_created(where)
 		open_or_go_to(
 			where,
 			open
@@ -143,11 +113,7 @@ add_module <- function(
 	}
 
 	# Creating all the files that come with the module
-	if (
-		!is.null(
-			fct
-		)
-	) {
+	if (!is.null(fct)) {
 		add_fct(
 			fct,
 			module = name,
@@ -155,11 +121,7 @@ add_module <- function(
 		)
 	}
 
-	if (
-		!is.null(
-			utils
-		)
-	) {
+	if (!is.null(utils)) {
 		add_utils(
 			utils,
 			module = name,
@@ -167,11 +129,7 @@ add_module <- function(
 		)
 	}
 
-	if (
-		!is.null(
-			js
-		)
-	) {
+	if (!is.null(js)) {
 		add_js_file(
 			js,
 			golem_wd = golem_wd,
@@ -179,11 +137,7 @@ add_module <- function(
 		)
 	}
 
-	if (
-		!is.null(
-			js_handler
-		)
-	) {
+	if (!is.null(js_handler)) {
 		add_js_handler(
 			js_handler,
 			golem_wd = golem_wd,
@@ -191,11 +145,7 @@ add_module <- function(
 		)
 	}
 
-	if (
-		!is.null(
-			r6
-		)
-	) {
+	if (!is.null(r6)) {
 		add_r6(
 			r6,
 			module = name,
@@ -267,9 +217,7 @@ module_template <- function(
 	ph_server = " ",
 	...
 ) {
-	write_there <- write_there_builder(
-		path
-	)
+	write_there <- write_there_builder(path)
 
 	write_there(
 		sprintf(
@@ -277,21 +225,13 @@ module_template <- function(
 			name
 		)
 	)
-	write_there(
-		"#'"
-	)
-	write_there(
-		"#' @description A shiny Module."
-	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
+	write_there("#' @description A shiny Module.")
+	write_there("#'")
 	write_there(
 		"#' @param id,input,output,session Internal parameters for {shiny}."
 	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
 	if (export) {
 		write_there(
 			sprintf(
@@ -299,60 +239,33 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"#' @export "
-		)
+		write_there("#' @export ")
 	} else {
-		write_there(
-			"#' @noRd "
-		)
+		write_there("#' @noRd ")
 	}
-	write_there(
-		"#'"
-	)
-	write_there(
-		"#' @importFrom shiny NS tagList "
-	)
+	write_there("#'")
+	write_there("#' @importFrom shiny NS tagList ")
 	write_there(
 		sprintf(
 			"mod_%s_ui <- function(id) {",
 			name
 		)
 	)
-	write_there(
-		"  ns <- NS(id)"
-	)
-	write_there(
-		"  tagList("
-	)
-	write_there(
-		ph_ui
-	)
-	write_there(
-		"  )"
-	)
-	write_there(
-		"}"
-	)
-	write_there(
-		"    "
-	)
+	write_there("  ns <- NS(id)")
+	write_there("  tagList(")
+	write_there(ph_ui)
+	write_there("  )")
+	write_there("}")
+	write_there("    ")
 
-	if (
-		utils::packageVersion(
-			"shiny"
-		) <
-			"1.5"
-	) {
+	if (utils::packageVersion("shiny") < "1.5") {
 		write_there(
 			sprintf(
 				"#' %s Server Function",
 				name
 			)
 		)
-		write_there(
-			"#'"
-		)
+		write_there("#'")
 		if (export) {
 			write_there(
 				sprintf(
@@ -360,13 +273,9 @@ module_template <- function(
 					name
 				)
 			)
-			write_there(
-				"#' @export "
-			)
+			write_there("#' @export ")
 		} else {
-			write_there(
-				"#' @noRd "
-			)
+			write_there("#' @noRd ")
 		}
 		write_there(
 			sprintf(
@@ -374,22 +283,12 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"  ns <- session$ns"
-		)
-		write_there(
-			ph_server
-		)
-		write_there(
-			"}"
-		)
-		write_there(
-			"    "
-		)
+		write_there("  ns <- session$ns")
+		write_there(ph_server)
+		write_there("}")
+		write_there("    ")
 
-		write_there(
-			"## To be copied in the UI"
-		)
+		write_there("## To be copied in the UI")
 		write_there(
 			sprintf(
 				'# mod_%s_ui("%s_1")',
@@ -397,12 +296,8 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"    "
-		)
-		write_there(
-			"## To be copied in the server"
-		)
+		write_there("    ")
+		write_there("## To be copied in the server")
 		write_there(
 			sprintf(
 				'# callModule(mod_%s_server, "%s_1")',
@@ -417,9 +312,7 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"#'"
-		)
+		write_there("#'")
 		if (export) {
 			write_there(
 				sprintf(
@@ -427,13 +320,9 @@ module_template <- function(
 					name
 				)
 			)
-			write_there(
-				"#' @export "
-			)
+			write_there("#' @export ")
 		} else {
-			write_there(
-				"#' @noRd "
-			)
+			write_there("#' @noRd ")
 		}
 		write_there(
 			sprintf(
@@ -441,28 +330,14 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"  moduleServer(id, function(input, output, session){"
-		)
-		write_there(
-			"    ns <- session$ns"
-		)
-		write_there(
-			ph_server
-		)
-		write_there(
-			"  })"
-		)
-		write_there(
-			"}"
-		)
-		write_there(
-			"    "
-		)
+		write_there("  moduleServer(id, function(input, output, session){")
+		write_there("    ns <- session$ns")
+		write_there(ph_server)
+		write_there("  })")
+		write_there("}")
+		write_there("    ")
 
-		write_there(
-			"## To be copied in the UI"
-		)
+		write_there("## To be copied in the UI")
 		write_there(
 			sprintf(
 				'# mod_%s_ui("%s_1")',
@@ -470,12 +345,8 @@ module_template <- function(
 				name
 			)
 		)
-		write_there(
-			"    "
-		)
-		write_there(
-			"## To be copied in the server"
-		)
+		write_there("    ")
+		write_there("## To be copied in the server")
 		write_there(
 			sprintf(
 				'# mod_%s_server("%s_1")',
@@ -502,19 +373,13 @@ use_module_test <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	# Remove the extension if any
-	name <- file_path_sans_ext(
-		name
-	)
+	name <- file_path_sans_ext(name)
 	# Remove the "mod_" if any
-	name <- mod_remove(
-		name
-	)
+	name <- mod_remove(name)
 
 	if (
 		!is_existing_module(
@@ -538,16 +403,8 @@ use_module_test <- function(
 		"to build the test structure."
 	)
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 
 	if (
 		!fs_dir_exists(
@@ -572,67 +429,31 @@ use_module_test <- function(
 		ext = "R"
 	)
 
-	if (
-		!fs_file_exists(
-			path
-		)
-	) {
-		fs_file_create(
-			path
-		)
+	if (!fs_file_exists(path)) {
+		fs_file_create(path)
 
-		write_there <- write_there_builder(
-			path
-		)
+		write_there <- write_there_builder(path)
 
-		write_there(
-			"testServer("
-		)
+		write_there("testServer(")
 		write_there(
 			sprintf(
 				"  mod_%s_server,",
 				name
 			)
 		)
-		write_there(
-			"  # Add here your module params"
-		)
-		write_there(
-			"  args = list()"
-		)
-		write_there(
-			"  , {"
-		)
-		write_there(
-			"    ns <- session$ns"
-		)
-		write_there(
-			"    expect_true("
-		)
-		write_there(
-			"      inherits(ns, \"function\")"
-		)
-		write_there(
-			"    )"
-		)
-		write_there(
-			"    expect_true("
-		)
-		write_there(
-			"      grepl(id, ns(\"\"))"
-		)
-		write_there(
-			"    )"
-		)
-		write_there(
-			"    expect_true("
-		)
-		write_there(
-			"      grepl(\"test\", ns(\"test\"))"
-		)
-		write_there(
-			"    )"
-		)
+		write_there("  # Add here your module params")
+		write_there("  args = list()")
+		write_there("  , {")
+		write_there("    ns <- session$ns")
+		write_there("    expect_true(")
+		write_there("      inherits(ns, \"function\")")
+		write_there("    )")
+		write_there("    expect_true(")
+		write_there("      grepl(id, ns(\"\"))")
+		write_there("    )")
+		write_there("    expect_true(")
+		write_there("      grepl(\"test\", ns(\"test\"))")
+		write_there("    )")
 		write_there(
 			"    # Here are some examples of tests you can
     # run on your module
@@ -646,52 +467,30 @@ use_module_test <- function(
     # - Testing output
     # expect_true(inherits(output$tbl$html, \"html\"))"
 		)
-		write_there(
-			"})"
-		)
-		write_there(
-			" "
-		)
-		write_there(
-			"test_that(\"module ui works\", {"
-		)
+		write_there("})")
+		write_there(" ")
+		write_there("test_that(\"module ui works\", {")
 		write_there(
 			sprintf(
 				"  ui <- mod_%s_ui(id = \"test\")",
 				name
 			)
 		)
-		write_there(
-			"  golem::expect_shinytaglist(ui)"
-		)
-		write_there(
-			"  # Check that formals have not been removed"
-		)
+		write_there("  golem::expect_shinytaglist(ui)")
+		write_there("  # Check that formals have not been removed")
 		write_there(
 			sprintf(
 				"  fmls <- formals(mod_%s_ui)",
 				name
 			)
 		)
-		write_there(
-			"  for (i in c(\"id\")){"
-		)
-		write_there(
-			"    expect_true(i %in% names(fmls))"
-		)
-		write_there(
-			"  }"
-		)
-		write_there(
-			"})"
-		)
-		write_there(
-			" "
-		)
+		write_there("  for (i in c(\"id\")){")
+		write_there("    expect_true(i %in% names(fmls))")
+		write_there("  }")
+		write_there("})")
+		write_there(" ")
 
-		cat_created(
-			path
-		)
+		cat_created(path)
 	} else {
 		file_already_there_dance(
 			where = path,

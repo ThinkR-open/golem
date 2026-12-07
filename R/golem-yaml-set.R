@@ -27,28 +27,19 @@ set_golem_wd <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		golem_wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"golem_wd",
 		"new_golem_wd"
 	)
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg",
 		"current_golem_wd"
 	)
 	if (
 		new_golem_wd == "golem::pkg_path()" ||
-			normalizePath(
-				new_golem_wd
-			) ==
-				normalizePath(
-					golem::pkg_path()
-				)
+			normalizePath(new_golem_wd) == normalizePath(golem::pkg_path())
 	) {
 		golem_yaml_path <- "golem::pkg_path()"
 		attr(
@@ -56,9 +47,7 @@ set_golem_wd <- function(
 			"tag"
 		) <- "!expr"
 	} else {
-		golem_yaml_path <- fs_path_abs(
-			new_golem_wd
-		)
+		golem_yaml_path <- fs_path_abs(new_golem_wd)
 	}
 
 	amend_golem_config(
@@ -69,9 +58,7 @@ set_golem_wd <- function(
 		talkative = talkative
 	)
 
-	invisible(
-		golem_yaml_path
-	)
+	invisible(golem_yaml_path)
 }
 
 #' @export
@@ -86,18 +73,14 @@ set_golem_name <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
 	# Changing in YAML
 	amend_golem_config(
 		key = "golem_name",
 		value = name,
 		config = "default",
-		golem_wd = fs_path_abs(
-			golem_wd
-		),
+		golem_wd = fs_path_abs(golem_wd),
 		talkative = talkative
 	)
 
@@ -114,9 +97,7 @@ set_golem_name <- function(
 			"DESCRIPTION"
 		)
 	)
-	desc$set(
-		Package = name
-	)
+	desc$set(Package = name)
 	desc$write(
 		file = fs_path(
 			golem_wd,
@@ -150,9 +131,7 @@ set_golem_name <- function(
 		)
 	}
 
-	invisible(
-		name
-	)
+	invisible(name)
 }
 
 set_golem_name_tests <- function(
@@ -165,9 +144,7 @@ set_golem_name_tests <- function(
 		"tests"
 	)
 
-	check_dir_tests <- fs_dir_exists(
-		pth_dir_tests
-	)
+	check_dir_tests <- fs_dir_exists(pth_dir_tests)
 
 	# This will update the library call in the testthat folder
 	if (check_dir_tests) {
@@ -175,9 +152,7 @@ set_golem_name_tests <- function(
 			pth_dir_tests,
 			"testthat.R"
 		)
-		old_testthat_r <- readLines(
-			pth_testthat_r
-		)
+		old_testthat_r <- readLines(pth_testthat_r)
 		new_testthat_r <- gsub(
 			old_name,
 			new_name,
@@ -189,11 +164,7 @@ set_golem_name_tests <- function(
 		)
 	}
 
-	return(
-		invisible(
-			old_name
-		)
-	)
+	return(invisible(old_name))
 }
 
 set_golem_name_vignettes <- function(
@@ -206,9 +177,7 @@ set_golem_name_vignettes <- function(
 		"vignettes"
 	)
 
-	check_dir_vignettes <- fs_dir_exists(
-		pth_dir_vignettes
-	)
+	check_dir_vignettes <- fs_dir_exists(pth_dir_vignettes)
 
 	# We'll read the vignette and change the value of
 	# the name if ever it is found in a vignette
@@ -218,16 +187,9 @@ set_golem_name_vignettes <- function(
 			full.names = TRUE,
 			pattern = ".Rmd"
 		)
-		if (
-			length(
-				list_of_vignettes_to_gsub
-			) >
-				0
-		) {
+		if (length(list_of_vignettes_to_gsub) > 0) {
 			for (one_vignette in list_of_vignettes_to_gsub) {
-				old_vignette_r <- readLines(
-					one_vignette
-				)
+				old_vignette_r <- readLines(one_vignette)
 				new_vignette_r <- gsub(
 					old_name,
 					new_name,
@@ -241,11 +203,7 @@ set_golem_name_vignettes <- function(
 		}
 	}
 
-	return(
-		invisible(
-			old_name
-		)
-	)
+	return(invisible(old_name))
 }
 
 #' @export
@@ -259,14 +217,10 @@ set_golem_version <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	golem_wd <- fs_path_abs(
-		golem_wd
-	)
+	golem_wd <- fs_path_abs(golem_wd)
 
 	# Changing in YAML
 	amend_golem_config(
@@ -283,16 +237,8 @@ set_golem_version <- function(
 			"DESCRIPTION"
 		)
 	)
-	desc$set_version(
-		version = version
-	)
-	desc$write(
-		file = "DESCRIPTION"
-	)
+	desc$set_version(version = version)
+	desc$write(file = "DESCRIPTION")
 
-	return(
-		invisible(
-			version
-		)
-	)
+	return(invisible(version))
 }

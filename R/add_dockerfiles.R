@@ -8,13 +8,9 @@ talk_once <- function(
 	) {
 		if (talk) {
 			talk <<- FALSE
-			cli_alert_warning(
-				msg
-			)
+			cli_alert_warning(msg)
 		}
-		.f(
-			...
-		)
+		.f(...)
 	}
 }
 
@@ -109,9 +105,7 @@ add_dockerfile <- function(
 	port = 80,
 	host = "0.0.0.0",
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	open = TRUE,
 	update_tar_gz = TRUE,
@@ -122,9 +116,7 @@ add_dockerfile <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	.Deprecated(
@@ -164,9 +156,7 @@ add_dockerfile_ <- talk_once(
 		port = 80,
 		host = "0.0.0.0",
 		sysreqs = TRUE,
-		repos = c(
-			CRAN = "https://cran.rstudio.com/"
-		),
+		repos = c(CRAN = "https://cran.rstudio.com/"),
 		expand = FALSE,
 		open = TRUE,
 		update_tar_gz = TRUE,
@@ -178,11 +168,7 @@ add_dockerfile_ <- talk_once(
 			output
 		)
 
-		usethis_use_build_ignore(
-			basename(
-				where
-			)
-		)
+		usethis_use_build_ignore(basename(where))
 
 		dock <- dockerfiler_dock_from_desc(
 			path = path,
@@ -196,29 +182,21 @@ add_dockerfile_ <- talk_once(
 			extra_sysreqs = extra_sysreqs
 		)
 
-		dock$EXPOSE(
-			port
-		)
+		dock$EXPOSE(port)
 
 		dock$CMD(
 			sprintf(
 				"R -e \"options('shiny.port'=%s,shiny.host='%s');library(%3$s);%3$s::run_app()\"",
 				port,
 				host,
-				read.dcf(
-					path
-				)[1]
+				read.dcf(path)[1]
 			)
 		)
 
-		dock$write(
-			output
-		)
+		dock$write(output)
 
 		if (open) {
-			rstudioapi_navigateToFile(
-				output
-			)
+			rstudioapi_navigateToFile(output)
 		}
 		alert_build(
 			path = path,
@@ -226,11 +204,7 @@ add_dockerfile_ <- talk_once(
 			build_golem_from_source = build_golem_from_source
 		)
 
-		return(
-			invisible(
-				dock
-			)
-		)
+		return(invisible(dock))
 	},
 	"golem::add_dockerfile() is not recommended anymore.\nPlease use golem::add_dockerfile_with_renv() instead."
 )
@@ -249,9 +223,7 @@ add_dockerfile_shinyproxy <- function(
 	),
 	as = NULL,
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	open = TRUE,
 	update_tar_gz = TRUE,
@@ -262,9 +234,7 @@ add_dockerfile_shinyproxy <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	.Deprecated(
@@ -300,9 +270,7 @@ add_dockerfile_shinyproxy_ <- talk_once(
 		),
 		as = NULL,
 		sysreqs = TRUE,
-		repos = c(
-			CRAN = "https://cran.rstudio.com/"
-		),
+		repos = c(CRAN = "https://cran.rstudio.com/"),
 		expand = FALSE,
 		open = TRUE,
 		update_tar_gz = TRUE,
@@ -314,9 +282,7 @@ add_dockerfile_shinyproxy_ <- talk_once(
 			output
 		)
 
-		usethis_use_build_ignore(
-			output
-		)
+		usethis_use_build_ignore(output)
 
 		dock <- dockerfiler_dock_from_desc(
 			path = path,
@@ -330,25 +296,17 @@ add_dockerfile_shinyproxy_ <- talk_once(
 			extra_sysreqs = extra_sysreqs
 		)
 
-		dock$EXPOSE(
-			3838
-		)
+		dock$EXPOSE(3838)
 		dock$CMD(
 			sprintf(
 				" [\"R\", \"-e\", \"options('shiny.port'=3838,shiny.host='0.0.0.0');library(%1$s);%1$s::run_app()\"]",
-				read.dcf(
-					path
-				)[1]
+				read.dcf(path)[1]
 			)
 		)
-		dock$write(
-			output
-		)
+		dock$write(output)
 
 		if (open) {
-			rstudioapi_navigateToFile(
-				output
-			)
+			rstudioapi_navigateToFile(output)
 		}
 		alert_build(
 			path,
@@ -356,11 +314,7 @@ add_dockerfile_shinyproxy_ <- talk_once(
 			build_golem_from_source = build_golem_from_source
 		)
 
-		return(
-			invisible(
-				dock
-			)
-		)
+		return(invisible(dock))
 	},
 	"golem::add_dockerfile_shinyproxy() is not recommended anymore.\nPlease use golem::add_dockerfile_with_renv_shinyproxy() instead."
 )
@@ -379,9 +333,7 @@ add_dockerfile_heroku <- function(
 	),
 	as = NULL,
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	open = TRUE,
 	update_tar_gz = TRUE,
@@ -392,9 +344,7 @@ add_dockerfile_heroku <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	.Deprecated(
@@ -430,9 +380,7 @@ add_dockerfile_heroku_ <- talk_once(
 		),
 		as = NULL,
 		sysreqs = TRUE,
-		repos = c(
-			CRAN = "https://cran.rstudio.com/"
-		),
+		repos = c(CRAN = "https://cran.rstudio.com/"),
 		expand = FALSE,
 		open = TRUE,
 		update_tar_gz = TRUE,
@@ -444,9 +392,7 @@ add_dockerfile_heroku_ <- talk_once(
 			output
 		)
 
-		usethis_use_build_ignore(
-			output
-		)
+		usethis_use_build_ignore(output)
 
 		dock <- dockerfiler_dock_from_desc(
 			path = path,
@@ -463,23 +409,17 @@ add_dockerfile_heroku_ <- talk_once(
 		dock$CMD(
 			sprintf(
 				"R -e \"options('shiny.port'=$PORT,shiny.host='0.0.0.0');library(%1$s);%1$s::run_app()\"",
-				read.dcf(
-					path
-				)[1]
+				read.dcf(path)[1]
 			)
 		)
-		dock$write(
-			output
-		)
+		dock$write(output)
 
 		alert_build(
 			path = path,
 			output = output,
 			build_golem_from_source = build_golem_from_source
 		)
-		dcf_read <- read.dcf(
-			path
-		)
+		dcf_read <- read.dcf(path)
 		apps_h <- gsub(
 			"\\.",
 			"-",
@@ -490,12 +430,8 @@ add_dockerfile_heroku_ <- talk_once(
 			)
 		)
 
-		cli_cat_rule(
-			"From your command line, run:"
-		)
-		cli_cat_line(
-			"heroku container:login"
-		)
+		cli_cat_rule("From your command line, run:")
+		cli_cat_line("heroku container:login")
 		cli_cat_line(
 			sprintf(
 				"heroku create %s",
@@ -520,9 +456,7 @@ add_dockerfile_heroku_ <- talk_once(
 				apps_h
 			)
 		)
-		cli_alert_warning(
-			"Be sure to have the heroku CLI installed."
-		)
+		cli_alert_warning("Be sure to have the heroku CLI installed.")
 		cli_alert_info(
 			sprintf(
 				"You can replace %s with another app name.",
@@ -530,18 +464,10 @@ add_dockerfile_heroku_ <- talk_once(
 			)
 		)
 		if (open) {
-			rstudioapi_navigateToFile(
-				output
-			)
+			rstudioapi_navigateToFile(output)
 		}
-		usethis_use_build_ignore(
-			files = output
-		)
-		return(
-			invisible(
-				dock
-			)
-		)
+		usethis_use_build_ignore(files = output)
+		return(invisible(dock))
 	},
 	"golem::add_dockerfile_heroku() is not recommended anymore.\nPlease use golem::add_dockerfile_with_renv_heroku() instead.
 "
@@ -557,17 +483,13 @@ alert_build <- function(
 		"Dockerfile"
 	)
 	if (!build_golem_from_source) {
-		dcf_read <- read.dcf(
-			path
-		)
+		dcf_read <- read.dcf(path)
 		cli_alert_warning(
 			sprintf(
 				"Be sure to keep your %s_%s.tar.gz file (generated using `pkgbuild::build(vignettes = FALSE)` ) in the same folder as the %s file generated",
 				dcf_read[1],
 				dcf_read[1, ][["Version"]],
-				basename(
-					output
-				)
+				basename(output)
 			)
 		)
 	}

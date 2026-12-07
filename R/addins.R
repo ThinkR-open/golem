@@ -19,16 +19,12 @@ NULL
 #' @aliases addins
 insert_ns <- function() {
 	stop_if_not(
-		rstudioapi_hasFun(
-			"getSourceEditorContext"
-		),
+		rstudioapi_hasFun("getSourceEditorContext"),
 		msg = "Your version of RStudio does not support `getSourceEditorContext`"
 	)
 
 	stop_if_not(
-		rstudioapi_hasFun(
-			"modifyRange"
-		),
+		rstudioapi_hasFun("modifyRange"),
 		msg = "Your version of RStudio does not support `modifyRange`"
 	)
 
@@ -58,20 +54,14 @@ go_to <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	file <- fs_path(
 		golem_wd,
 		file
 	)
-	if (
-		!fs_file_exists(
-			file
-		)
-	) {
+	if (!fs_file_exists(file)) {
 		message(
 			file,
 			"not found."
@@ -79,15 +69,11 @@ go_to <- function(
 	}
 
 	stop_if_not(
-		rstudioapi_hasFun(
-			"navigateToFile"
-		),
+		rstudioapi_hasFun("navigateToFile"),
 		msg = "Your version of RStudio does not support `navigateToFile`"
 	)
 
-	rstudioapi_navigateToFile(
-		file
-	)
+	rstudioapi_navigateToFile(file)
 }
 
 #' @rdname addins
@@ -98,9 +84,7 @@ go_to_start <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	go_to(
@@ -116,9 +100,7 @@ go_to_dev <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	go_to(
@@ -134,9 +116,7 @@ go_to_deploy <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 }
@@ -148,9 +128,7 @@ go_to_run_dev <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 }
@@ -162,9 +140,7 @@ go_to_app_ui <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	go_to(
@@ -180,9 +156,7 @@ go_to_app_server <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	go_to(
@@ -198,9 +172,7 @@ go_to_run_app <- function(
 ) {
 	signal_arg_is_deprecated(
 		wd,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"wd"
 	)
 	go_to(

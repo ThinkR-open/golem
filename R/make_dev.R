@@ -47,9 +47,7 @@ make_dev <- function(
 		...
 	) {
 		if (golem::app_dev()) {
-			fun(
-				...
-			)
+			fun(...)
 		}
 	}
 }
@@ -58,11 +56,7 @@ make_dev <- function(
 	x,
 	y
 ) {
-	if (
-		is.null(
-			x
-		)
-	) {
+	if (is.null(x)) {
 		y
 	} else {
 		x
@@ -76,9 +70,7 @@ make_dev <- function(
 #'
 #' @rdname prod
 app_prod <- function() {
-	getOption(
-		"golem.app.prod"
-	) %||%
+	getOption("golem.app.prod") %||%
 		FALSE
 }
 
@@ -97,34 +89,24 @@ app_dev <- function() {
 #' @inheritParams base::cat
 #' @export
 #' @return A modified function.
-cat_dev <- make_dev(
-	base::cat
-)
+cat_dev <- make_dev(base::cat)
 
 #' @rdname made_dev
 #' @export
 #' @inheritParams base::print
-print_dev <- make_dev(
-	base::print
-)
+print_dev <- make_dev(base::print)
 
 #' @rdname made_dev
 #' @export
 #' @inheritParams base::message
-message_dev <- make_dev(
-	base::message
-)
+message_dev <- make_dev(base::message)
 
 #' @rdname made_dev
 #' @export
 #' @inheritParams base::warning
-warning_dev <- make_dev(
-	base::warning
-)
+warning_dev <- make_dev(base::warning)
 
 #' @rdname made_dev
 #' @export
 #' @inheritParams base::browser
-browser_dev <- make_dev(
-	base::browser
-)
+browser_dev <- make_dev(base::browser)

@@ -9,9 +9,7 @@
 detach_all_attached <- function() {
 	all_attached <- paste(
 		"package:",
-		names(
-			sessionInfo()$otherPkgs
-		),
+		names(sessionInfo()$otherPkgs),
 		sep = ""
 	)
 
@@ -28,23 +26,15 @@ detach_all_attached <- function() {
 		),
 		silent = TRUE
 	)
-	return(
-		invisible(
-			TRUE
-		)
-	)
+	return(invisible(TRUE))
 }
 
 check_name_consistency <- function(
 	golem_wd
 ) {
-	old_dir <- setwd(
-		golem_wd
-	)
+	old_dir <- setwd(golem_wd)
 
-	package_name_from_desc <- desc_get(
-		keys = "Package"
-	)
+	package_name_from_desc <- desc_get(keys = "Package")
 	package_name_from_config <- c()
 
 	pth <- fs_path(
@@ -52,17 +42,13 @@ check_name_consistency <- function(
 		"R",
 		"app_config.R"
 	)
-	app_config <- parse(
-		file = pth
-	)
+	app_config <- parse(file = pth)
 
 	handler_CodeWalker <- function(
 		e,
 		w
 	) {
-		return(
-			NULL
-		)
+		return(NULL)
 	}
 
 	call_CodeWalker <- function(
@@ -71,25 +57,16 @@ check_name_consistency <- function(
 	) {
 		fn <- expr[[1]]
 		if (
-			is.symbol(
-				fn
-			) &&
-				as.character(
-					fn
-				) ==
-					"system.file"
+			is.symbol(fn) &&
+				as.character(fn) == "system.file"
 		) {
-			args <- as.list(
-				expr
-			)[-1]
+			args <- as.list(expr)[-1]
 			package_name_from_config <<- c(
 				package_name_from_config,
 				args$package
 			)
 		}
-		for (e in as.list(
-			expr
-		)[-1L]) {
+		for (e in as.list(expr)[-1L]) {
 			codetools::walkCode(
 				e,
 				w
@@ -118,9 +95,7 @@ check_name_consistency <- function(
 		}
 	)
 
-	setwd(
-		old_dir
-	)
+	setwd(old_dir)
 
 	if (
 		length(
@@ -133,11 +108,7 @@ check_name_consistency <- function(
 		) ==
 			1
 	) {
-		return(
-			invisible(
-				TRUE
-			)
-		)
+		return(invisible(TRUE))
 	} else {
 		stop(
 			call. = FALSE,
@@ -189,28 +160,18 @@ document_and_reload <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	# We'll start by checking if the package name is correct
 
-	check_name_consistency(
-		golem_wd
-	)
-	rlang::check_installed(
-		"pkgload"
-	)
+	check_name_consistency(golem_wd)
+	rlang::check_installed("pkgload")
 
 	if (
-		rlang::is_installed(
-			"rstudioapi"
-		) &&
+		rlang::is_installed("rstudioapi") &&
 			rstudioapi::isAvailable() &&
-			rstudioapi::hasFun(
-				"documentSaveAll"
-			)
+			rstudioapi::hasFun("documentSaveAll")
 	) {
 		rstudioapi::documentSaveAll()
 	}
@@ -222,21 +183,13 @@ document_and_reload <- function(
 			clean = clean
 		)
 	})
-	if (
-		attempt::is_try_error(
-			roxed
-		)
-	) {
+	if (attempt::is_try_error(roxed)) {
 		cli_alert_danger("Error documenting your package.")
 		dialog_if_has(
 			"Alert",
 			"Error documenting your package"
 		)
-		return(
-			invisible(
-				FALSE
-			)
-		)
+		return(invisible(FALSE))
 	}
 	loaded <- try({
 		pkgload_load_all(
@@ -249,21 +202,13 @@ document_and_reload <- function(
 		)
 	})
 
-	if (
-		attempt::is_try_error(
-			loaded
-		)
-	) {
+	if (attempt::is_try_error(loaded)) {
 		cli_alert_danger("Error loading your package.")
 		dialog_if_has(
 			"Alert",
 			"Error loading your package"
 		)
-		return(
-			invisible(
-				FALSE
-			)
-		)
+		return(invisible(FALSE))
 	}
 }
 
@@ -273,13 +218,9 @@ dialog_if_has <- function(
 	url = ""
 ) {
 	if (
-		rlang::is_installed(
-			"rstudioapi"
-		) &&
+		rlang::is_installed("rstudioapi") &&
 			rstudioapi::isAvailable() &&
-			rstudioapi::hasFun(
-				"showDialog"
-			)
+			rstudioapi::hasFun("showDialog")
 	) {
 		rstudioapi::showDialog(
 			title,

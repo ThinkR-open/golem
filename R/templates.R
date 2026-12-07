@@ -22,9 +22,7 @@ project_hook <- function(
 	package_name,
 	...
 ) {
-	return(
-		TRUE
-	)
+	return(TRUE)
 }
 
 #' Golem's default custom templates
@@ -45,28 +43,18 @@ js_handler_template <- function(
 	name = "fun",
 	code = " "
 ) {
-	write_there <- write_there_builder(
-		path
-	)
+	write_there <- write_there_builder(path)
 
-	write_there(
-		"$( document ).ready(function() {"
-	)
+	write_there("$( document ).ready(function() {")
 	write_there(
 		sprintf(
 			"  Shiny.addCustomMessageHandler('%s', function(arg) {",
 			name
 		)
 	)
-	write_there(
-		code
-	)
-	write_there(
-		"  })"
-	)
-	write_there(
-		"});"
-	)
+	write_there(code)
+	write_there("  })")
+	write_there("});")
 }
 
 #' @export
@@ -75,12 +63,8 @@ js_template <- function(
 	path,
 	code = " "
 ) {
-	write_there <- write_there_builder(
-		path
-	)
-	write_there(
-		code
-	)
+	write_there <- write_there_builder(path)
+	write_there(code)
 }
 
 #' @export
@@ -89,12 +73,8 @@ css_template <- function(
 	path,
 	code = " "
 ) {
-	write_there <- write_there_builder(
-		path
-	)
-	write_there(
-		code
-	)
+	write_there <- write_there_builder(path)
+	write_there(code)
 }
 
 #' @export
@@ -103,12 +83,8 @@ sass_template <- function(
 	path,
 	code = " "
 ) {
-	write_there <- write_there_builder(
-		path
-	)
-	write_there(
-		code
-	)
+	write_there <- write_there_builder(path)
+	write_there(code)
 }
 
 #' @export
@@ -117,11 +93,7 @@ empty_template <- function(
 	path,
 	code = " "
 ) {
-	write_there <- write_there_builder(
-		path
-	)
+	write_there <- write_there_builder(path)
 
-	write_there(
-		code
-	)
+	write_there(code)
 }

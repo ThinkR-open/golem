@@ -44,44 +44,28 @@ add_js_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	temp_js <- tempfile(
-		fileext = ".js"
-	)
-	write_there <- write_there_builder(
-		temp_js
-	)
+	temp_js <- tempfile(fileext = ".js")
+	write_there <- write_there_builder(temp_js)
 
 	if (with_doc_ready) {
-		write_there(
-			"$( document ).ready(function() {"
-		)
+		write_there("$( document ).ready(function() {")
 		template(
 			path = temp_js,
 			...
 		)
-		write_there(
-			"});"
-		)
+		write_there("});")
 	} else {
 		template(
 			path = temp_js,
@@ -113,29 +97,19 @@ add_js_handler <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	temp_js <- tempfile(
-		fileext = ".js"
-	)
+	temp_js <- tempfile(fileext = ".js")
 
 	template(
 		path = temp_js,
@@ -152,11 +126,7 @@ add_js_handler <- function(
 }
 
 binding_base_name <- function(name) {
-	name <- sanitize_r_name(
-		file_path_sans_ext(
-			name
-		)
-	)
+	name <- sanitize_r_name(file_path_sans_ext(name))
 
 	stop_if(
 		name == "",
@@ -167,15 +137,11 @@ binding_base_name <- function(name) {
 }
 
 binding_name_parts <- function(name) {
-	base_name <- binding_base_name(
-		name
-	)
+	base_name <- binding_base_name(name)
 
 	# Derive pascal from original name before lowercasing so that
 	# "MyWidget" and "my_widget" both yield "MyWidget".
-	raw <- file_path_sans_ext(
-		name
-	)
+	raw <- file_path_sans_ext(name)
 	raw <- gsub(
 		"([a-z])([A-Z])",
 		"\\1_\\2",
@@ -188,16 +154,9 @@ binding_name_parts <- function(name) {
 		)
 	)
 	raw_parts <- raw_parts[
-		nzchar(
-			raw_parts
-		)
+		nzchar(raw_parts)
 	]
-	if (
-		length(
-			raw_parts
-		) ==
-			0
-	) {
+	if (length(raw_parts) == 0) {
 		raw_parts <- base_name
 	}
 
@@ -282,9 +241,7 @@ write_binding_r_file <- function(
 		lines,
 		con = where
 	)
-	cat_created(
-		where
-	)
+	cat_created(where)
 	open_or_go_to(
 		where,
 		open
@@ -362,54 +319,32 @@ add_js_input_binding <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
 	attempt::stop_if(
-		length(
-			events$name
-		) ==
-			0,
+		length(events$name) == 0,
 		msg = "At least one event is required"
 	)
 
 	attempt::stop_if(
-		length(
-			events$name
-		) !=
-			length(
-				events$rate_policy
-			),
+		length(events$name) != length(events$rate_policy),
 		msg = "Incomplete events list"
 	)
 
-	parts <- binding_name_parts(
-		name
-	)
-	temp_js <- tempfile(
-		fileext = ".js"
-	)
+	parts <- binding_name_parts(name)
+	temp_js <- tempfile(fileext = ".js")
 
-	write_there <- write_there_builder(
-		temp_js
-	)
+	write_there <- write_there_builder(temp_js)
 
 	# If we find at least 1 event with a rate policy, we allow
 	# the getRatePolicy method
@@ -434,102 +369,52 @@ add_js_input_binding <- function(
 			parts$input_binding
 		)
 	)
-	write_there(
-		"  find: function(scope) {"
-	)
+	write_there("  find: function(scope) {")
 	write_there(
 		sprintf(
 			"    return $(scope).find('[data-input-type=\"%s\"]');",
 			parts$input_type
 		)
 	)
-	write_there(
-		"  },"
-	)
+	write_there("  },")
 
 	if (initialize) {
-		write_there(
-			"  initialize: function(el) {"
-		)
-		write_there(
-			"    $(el).trigger('change');"
-		)
-		write_there(
-			"  },"
-		)
+		write_there("  initialize: function(el) {")
+		write_there("    $(el).trigger('change');")
+		write_there("  },")
 	}
 
-	write_there(
-		"  getValue: function(el) {"
-	)
+	write_there("  getValue: function(el) {")
 	if (dev) {
-		write_there(
-			"    console.log('Reading value from custom input binding');"
-		)
+		write_there("    console.log('Reading value from custom input binding');")
 	}
-	write_there(
-		"    return $(el).val();"
-	)
-	write_there(
-		"  },"
-	)
+	write_there("    return $(el).val();")
+	write_there("  },")
 
-	write_there(
-		"  setValue: function(el, value) {"
-	)
+	write_there("  setValue: function(el, value) {")
 	if (dev) {
-		write_there(
-			"    console.log('Setting custom input value', value);"
-		)
+		write_there("    console.log('Setting custom input value', value);")
 	}
-	write_there(
-		"    $(el).val(value);"
-	)
-	write_there(
-		"  },"
-	)
+	write_there("    $(el).val(value);")
+	write_there("  },")
 
-	write_there(
-		"  receiveMessage: function(el, data) {"
-	)
-	write_there(
-		"    if (data.hasOwnProperty('value')) {"
-	)
-	write_there(
-		"      this.setValue(el, data.value);"
-	)
-	write_there(
-		"    }"
-	)
-	write_there(
-		"    if (data.hasOwnProperty('label')) {"
-	)
-	write_there(
-		"      $(el).prev('label').text(data.label);"
-	)
-	write_there(
-		"    }"
-	)
-	write_there(
-		"    $(el).trigger('change');"
-	)
+	write_there("  receiveMessage: function(el, data) {")
+	write_there("    if (data.hasOwnProperty('value')) {")
+	write_there("      this.setValue(el, data.value);")
+	write_there("    }")
+	write_there("    if (data.hasOwnProperty('label')) {")
+	write_there("      $(el).prev('label').text(data.label);")
+	write_there("    }")
+	write_there("    $(el).trigger('change');")
 	if (dev) {
-		write_there(
-			"    console.log('Received message for custom input binding');"
-		)
+		write_there("    console.log('Received message for custom input binding');")
 	}
-	write_there(
-		"  },"
-	)
+	write_there("  },")
 
-	write_there(
-		"  subscribe: function(el, callback) {"
-	)
+	write_there("  subscribe: function(el, callback) {")
 
 	lapply(
-		seq_along(
-			events$name
-		),
+		seq_along(events$name),
 		function(
 			i
 		) {
@@ -541,68 +426,38 @@ add_js_input_binding <- function(
 				)
 			)
 			if (events$rate_policy[i]) {
-				write_there(
-					"      callback(true);"
-				)
+				write_there("      callback(true);")
 			} else {
-				write_there(
-					"      callback();"
-				)
+				write_there("      callback();")
 			}
 			if (dev) {
-				write_there(
-					"      console.log('Custom input event fired');"
-				)
+				write_there("      console.log('Custom input event fired');")
 			}
-			write_there(
-				"    });"
-			)
-			write_there(
-				""
-			)
+			write_there("    });")
+			write_there("")
 		}
 	)
-	write_there(
-		"  },"
-	)
+	write_there("  },")
 
 	if (global_rate_policy) {
-		write_there(
-			"  getRatePolicy: function() {"
-		)
-		write_there(
-			"    return {"
-		)
-		write_there(
-			"      policy: 'debounce',"
-		)
-		write_there(
-			"      delay: 250"
-		)
-		write_there(
-			"    };"
-		)
-		write_there(
-			"  },"
-		)
+		write_there("  getRatePolicy: function() {")
+		write_there("    return {")
+		write_there("      policy: 'debounce',")
+		write_there("      delay: 250")
+		write_there("    };")
+		write_there("  },")
 	}
 
-	write_there(
-		"  unsubscribe: function(el) {"
-	)
+	write_there("  unsubscribe: function(el) {")
 	write_there(
 		sprintf(
 			"    $(el).off('.%s');",
 			parts$input_binding
 		)
 	)
-	write_there(
-		"  }"
-	)
+	write_there("  }")
 
-	write_there(
-		"});"
-	)
+	write_there("});")
 	write_there(
 		sprintf(
 			"Shiny.inputBindings.register(%s, '%s');",
@@ -620,29 +475,19 @@ add_js_input_binding <- function(
 		)
 	)
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
 	on.exit(
-		setwd(
-			old
-		),
+		setwd(old),
 		add = TRUE
 	)
 	create_if_needed(
 		"R",
 		type = "directory"
 	)
-	check_file_exists(
-		r_file
-	)
+	check_file_exists(r_file)
 	write_binding_r_file(
 		r_file,
-		input_binding_r_lines(
-			parts
-		),
+		input_binding_r_lines(parts),
 		open = open
 	)
 	cat_document_reminder()
@@ -669,37 +514,23 @@ add_js_output_binding <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	parts <- binding_name_parts(
-		name
-	)
+	parts <- binding_name_parts(name)
 
-	temp_js <- tempfile(
-		fileext = ".js"
-	)
+	temp_js <- tempfile(fileext = ".js")
 
-	write_there <- write_there_builder(
-		temp_js
-	)
+	write_there <- write_there_builder(temp_js)
 
 	write_there(
 		sprintf(
@@ -713,60 +544,28 @@ add_js_output_binding <- function(
 			parts$output_binding
 		)
 	)
-	write_there(
-		"  find: function(scope) {"
-	)
+	write_there("  find: function(scope) {")
 	write_there(
 		sprintf(
 			"    return $(scope).find('[data-output-type=\"%s\"]');",
 			parts$output_type
 		)
 	)
-	write_there(
-		"  },"
-	)
-	write_there(
-		"  renderValue: function(el, data) {"
-	)
-	write_there(
-		"    if (data && data.hasOwnProperty('value')) {"
-	)
-	write_there(
-		"      $(el).text(data.value);"
-	)
-	write_there(
-		"    } else {"
-	)
-	write_there(
-		"      $(el).text('');"
-	)
-	write_there(
-		"    }"
-	)
-	write_there(
-		"  },"
-	)
-	write_there(
-		"  renderError: function(el, err) {"
-	)
-	write_there(
-		"    $(el).text(err.message);"
-	)
-	write_there(
-		"  },"
-	)
-	write_there(
-		"  clearError: function(el) {"
-	)
-	write_there(
-		"    $(el).text('');"
-	)
-	write_there(
-		"  }"
-	)
-	write_there(
-		"});"
-	)
+	write_there("  },")
+	write_there("  renderValue: function(el, data) {")
+	write_there("    if (data && data.hasOwnProperty('value')) {")
+	write_there("      $(el).text(data.value);")
+	write_there("    } else {")
+	write_there("      $(el).text('');")
+	write_there("    }")
+	write_there("  },")
+	write_there("  renderError: function(el, err) {")
+	write_there("    $(el).text(err.message);")
+	write_there("  },")
+	write_there("  clearError: function(el) {")
+	write_there("    $(el).text('');")
+	write_there("  }")
+	write_there("});")
 	write_there(
 		sprintf(
 			"Shiny.outputBindings.register(%s, '%s');",
@@ -784,29 +583,19 @@ add_js_output_binding <- function(
 		)
 	)
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
 	on.exit(
-		setwd(
-			old
-		),
+		setwd(old),
 		add = TRUE
 	)
 	create_if_needed(
 		"R",
 		type = "directory"
 	)
-	check_file_exists(
-		r_file
-	)
+	check_file_exists(r_file)
 	write_binding_r_file(
 		r_file,
-		output_binding_r_lines(
-			parts
-		),
+		output_binding_r_lines(parts),
 		open = open
 	)
 	cat_document_reminder()
@@ -835,29 +624,19 @@ add_css_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	temp_css <- tempfile(
-		fileext = ".css"
-	)
+	temp_css <- tempfile(fileext = ".css")
 	template(
 		path = temp_css,
 		...
@@ -887,29 +666,19 @@ add_sass_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	temp_js <- tempfile(
-		fileext = ".sass"
-	)
+	temp_js <- tempfile(fileext = ".sass")
 	template(
 		path = temp_js,
 		...
@@ -942,14 +711,8 @@ add_sass_code_to_dev_script <- function(
 	dir,
 	name
 ) {
-	if (
-		fs_file_exists(
-			"dev/run_dev.R"
-		)
-	) {
-		lines <- readLines(
-			"dev/run_dev.R"
-		)
+	if (fs_file_exists("dev/run_dev.R")) {
+		lines <- readLines("dev/run_dev.R")
 		new_lines <- append(
 			x = lines,
 			values = c(
@@ -991,29 +754,19 @@ add_empty_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stop_if(
-		missing(
-			name
-		),
+		missing(name),
 		msg = "`name` is required"
 	)
 
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	extension <- file_ext(
-		name
-	)
+	extension <- file_ext(name)
 
 	if (extension == "js") {
 		warning(
@@ -1101,59 +854,31 @@ add_html_template <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 
-	temp_html <- tempfile(
-		fileext = ".html"
-	)
-	write_there <- write_there_builder(
-		temp_html
-	)
+	temp_html <- tempfile(fileext = ".html")
+	write_there <- write_there_builder(temp_html)
 
-	write_there(
-		"<!DOCTYPE html>"
-	)
-	write_there(
-		"<html>"
-	)
-	write_there(
-		"  <head>"
-	)
+	write_there("<!DOCTYPE html>")
+	write_there("<html>")
+	write_there("  <head>")
 	write_there(
 		sprintf(
 			"    <title>%s</title>",
 			get_golem_name()
 		)
 	)
-	write_there(
-		"  </head>"
-	)
-	write_there(
-		"  <body>"
-	)
-	write_there(
-		"    {{ body }}"
-	)
-	write_there(
-		"  </body>"
-	)
-	write_there(
-		"</html>"
-	)
-	write_there(
-		""
-	)
+	write_there("  </head>")
+	write_there("  <body>")
+	write_there("    {{ body }}")
+	write_there("  </body>")
+	write_there("</html>")
+	write_there("")
 
 	use_internal_html_template(
 		path = temp_html,
@@ -1177,37 +902,19 @@ add_partial_html_template <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
-	temp_html <- tempfile(
-		fileext = ".html"
-	)
-	write_there <- write_there_builder(
-		temp_html
-	)
+	temp_html <- tempfile(fileext = ".html")
+	write_there <- write_there_builder(temp_html)
 
-	write_there(
-		"<div>"
-	)
-	write_there(
-		"  {{ content }}"
-	)
-	write_there(
-		"</div>"
-	)
-	write_there(
-		""
-	)
+	write_there("<div>")
+	write_there("  {{ content }}")
+	write_there("</div>")
+	write_there("")
 
 	use_internal_html_template(
 		path = temp_html,
@@ -1229,39 +936,21 @@ add_ui_server_files <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		!missing(
-			dir_create
-		)
-	) {
+	if (!missing(dir_create)) {
 		cli_abort_dir_create()
 	}
 	.Deprecated(
 		msg = "This function will be deprecated in a future version of {golem}.\nPlease comment on https://github.com/ThinkR-open/golem/issues/445 if you want it to stay."
 	)
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 
-	dir <- fs_path_abs(
-		dir
-	)
-	check_directory_exists(
-		dir
-	)
+	dir <- fs_path_abs(dir)
+	check_directory_exists(dir)
 
 	# UI
 	where <- fs_path(
@@ -1269,18 +958,10 @@ add_ui_server_files <- function(
 		"ui.R"
 	)
 
-	if (
-		!fs_file_exists(
-			where
-		)
-	) {
-		fs_file_create(
-			where
-		)
+	if (!fs_file_exists(where)) {
+		fs_file_create(where)
 
-		write_there <- write_there_builder(
-			where
-		)
+		write_there <- write_there_builder(where)
 
 		pkg <- get_golem_name()
 
@@ -1296,9 +977,7 @@ add_ui_server_files <- function(
 			"ui file"
 		)
 	} else {
-		cli_alert_info(
-			"UI file already exists."
-		)
+		cli_alert_info("UI file already exists.")
 	}
 
 	# server
@@ -1307,18 +986,10 @@ add_ui_server_files <- function(
 		"server.R"
 	)
 
-	if (
-		!fs_file_exists(
-			where
-		)
-	) {
-		fs_file_create(
-			where
-		)
+	if (!fs_file_exists(where)) {
+		fs_file_create(where)
 
-		write_there <- write_there_builder(
-			where
-		)
+		write_there <- write_there_builder(where)
 
 		write_there(
 			sprintf(
@@ -1331,8 +1002,6 @@ add_ui_server_files <- function(
 			"server file"
 		)
 	} else {
-		cli_alert_info(
-			"Server file already exists."
-		)
+		cli_alert_info("Server file already exists.")
 	}
 }
