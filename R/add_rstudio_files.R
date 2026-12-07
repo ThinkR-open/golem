@@ -77,11 +77,13 @@ add_rstudio_files <- function(
 		write_there(
 			"options( \"golem.app.prod\" = TRUE)"
 		)
+		# run_app() is deliberately not namespaced: {rsconnect} lists the
+		# dependencies with renv::dependencies(), and `pkg::run_app()` would
+		# make the golem a dependency of itself, which can't be restored on
+		# the server. pkgload::load_all() attaches the exports, so run_app()
+		# is found.
 		write_there(
-			sprintf(
-				"%s::run_app() # add parameters here (if any)",
-				get_golem_name()
-			)
+			"run_app() # add parameters here (if any)"
 		)
 
 		# We add {pkgload} as a dep because it's required to deploy on Connect & stuff
