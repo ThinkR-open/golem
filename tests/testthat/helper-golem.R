@@ -1,61 +1,4 @@
-am_i_in_covrmode <- function() {
-	Sys.getenv(
-		"R_COVR"
-	) !=
-		""
-}
-
-am_i_in_testfile <- function() {
-	Sys.getenv(
-		"TESTTHAT_PKG"
-	) ==
-		""
-}
-
-am_i_in_devtools_test <- function() {
-	Sys.getenv(
-		"TESTTHAT_IS_CHECKING"
-	) ==
-		""
-}
-
-where_am_i_testing_from <- function() {
-	# covr::package_coverage =>
-	# package is installed in a temp lib
-	# and launched via library()
-	if (am_i_in_covrmode()) {
-		return(
-			"covr::package_coverage"
-		)
-	}
-	# testthat::test_file =>
-	# current package is pkgload::load_all()
-	# and the libPath is the  same as the  current
-	# session
-	if (am_i_in_testfile()) {
-		return(
-			"testthat::test_file"
-		)
-	}
-	# devtools::test =>
-	# current package is pkgload::load_all()
-	# and the libPath is the  same as the  current
-	# session but you have access to the package
-	# name via Sys.getenv("TESTTHAT_PKG")
-	if (am_i_in_devtools_test()) {
-		return(
-			"devtools::test"
-		)
-	}
-
-	# rcmdcheck::rcmdcheck or devtools::check()
-	# current package is installed in a temp lib
-	# and is library()
-	return(
-		"rcmdcheck::rcmdcheck"
-	)
-}
-
+# Throwaway golem projects for tests
 perform_inside_a_new_golem <- function(fun) {
 	im_testing_from <- where_am_i_testing_from()
 
@@ -132,45 +75,6 @@ perform_inside_a_new_golem <- function(fun) {
 
 	return(
 		res
-	)
-}
-
-
-### Funs
-remove_file <- function(path) {
-	if (
-		file.exists(
-			path
-		)
-	) {
-		unlink(
-			path,
-			force = TRUE
-		)
-	}
-}
-
-expect_exists <- function(fls) {
-	act <- list(
-		val = fls,
-		lab = fls
-	)
-
-	act$val <- file.exists(
-		fls
-	)
-	expect(
-		isTRUE(
-			act$val
-		),
-		sprintf(
-			"File %s doesn't exist.",
-			fls
-		)
-	)
-
-	invisible(
-		act$val
 	)
 }
 
@@ -282,4 +186,17 @@ run_quietly_in_a_dummy_golem <- function(expr) {
 			)
 		}
 	)
+}
+
+remove_file <- function(path) {
+	if (
+		file.exists(
+			path
+		)
+	) {
+		unlink(
+			path,
+			force = TRUE
+		)
+	}
 }
