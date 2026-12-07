@@ -143,9 +143,7 @@ invoke_js <- function(
 		fun == "",
 		msg = "Error: Empty string is not a valid JS handler name"
 	)
-	messages <- list(
-		...
-	)
+	messages <- list(...)
 	res <- lapply(
 		messages,
 		function(
@@ -159,7 +157,5 @@ invoke_js <- function(
 		},
 		fun = fun
 	)
-	invisible(
-		res
-	)
+	invisible(res)
 }

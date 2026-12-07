@@ -17,27 +17,15 @@ use_readme_rmd <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	stopifnot(
-		`Arg. 'overwrite' must be logical` = is.logical(
-			overwrite
-		)
-	)
+	stopifnot(`Arg. 'overwrite' must be logical` = is.logical(overwrite))
 
 	# We move the working directory to perform this action,
 	# in case we're launching the action from somewhere else
-	old <- setwd(
-		golem_wd
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(golem_wd)
+	on.exit(setwd(old))
 
 	# Guess the readme path
 	readme_path <- file.path(
@@ -51,13 +39,9 @@ use_readme_rmd <- function(
 		readme_path
 	)
 
-	usethis_use_readme_rmd(
-		open = open
-	)
+	usethis_use_readme_rmd(open = open)
 
-	readme_tmpl <- generate_readme_tmpl(
-		pkg_name = pkg_name
-	)
+	readme_tmpl <- generate_readme_tmpl(pkg_name = pkg_name)
 
 	write(
 		x = readme_tmpl,
@@ -65,11 +49,7 @@ use_readme_rmd <- function(
 		append = FALSE,
 		sep = "\n"
 	)
-	return(
-		invisible(
-			TRUE
-		)
-	)
+	return(invisible(TRUE))
 }
 
 check_overwrite <- function(
@@ -78,25 +58,15 @@ check_overwrite <- function(
 ) {
 	# If the user wants to overwrite, we remove the file
 	# Otherwise, error if the file already exists
-	if (
-		file.exists(
-			tmp_pth
-		)
-	) {
-		if (
-			isTRUE(
-				overwrite
-			)
-		) {
+	if (file.exists(tmp_pth)) {
+		if (isTRUE(overwrite)) {
 			unlink(
 				tmp_pth,
 				TRUE,
 				TRUE
 			)
 		} else {
-			stop(
-				"README.Rmd already exists. Set `overwrite = TRUE` to overwrite."
-			)
+			stop("README.Rmd already exists. Set `overwrite = TRUE` to overwrite.")
 		}
 	}
 }
@@ -104,11 +74,7 @@ check_overwrite <- function(
 generate_readme_tmpl <- function(
 	pkg_name
 ) {
-	tmp_file <- readLines(
-		golem_sys(
-			"utils/empty_readme.Rmd"
-		)
-	)
+	tmp_file <- readLines(golem_sys("utils/empty_readme.Rmd"))
 	return(
 		sprintf(
 			tmp_file,

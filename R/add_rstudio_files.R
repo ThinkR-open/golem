@@ -11,14 +11,10 @@ add_rstudio_files <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	service <- match.arg(
-		service
-	)
+	service <- match.arg(service)
 	where <- fs_path(
 		golem_wd,
 		"app.R"
@@ -29,54 +25,28 @@ add_rstudio_files <- function(
 		reason = "to deploy on RStudio products."
 	)
 
-	disable_autoload(
-		golem_wd = golem_wd
-	)
+	disable_autoload(golem_wd = golem_wd)
 
-	if (
-		!fs_file_exists(
-			where
-		)
-	) {
-		fs_file_create(
-			where
-		)
+	if (!fs_file_exists(where)) {
+		fs_file_create(where)
 
-		write_there <- write_there_builder(
-			where
-		)
-		usethis_use_build_ignore(
-			basename(
-				where
-			)
-		)
-		usethis_use_build_ignore(
-			"rsconnect"
-		)
-		write_there(
-			"# Launch the ShinyApp (Do not remove this comment)"
-		)
-		write_there(
-			"# To deploy, run: rsconnect::deployApp()"
-		)
-		write_there(
-			"# Or use the blue button on top of this file"
-		)
+		write_there <- write_there_builder(where)
+		usethis_use_build_ignore(basename(where))
+		usethis_use_build_ignore("rsconnect")
+		write_there("# Launch the ShinyApp (Do not remove this comment)")
+		write_there("# To deploy, run: rsconnect::deployApp()")
+		write_there("# Or use the blue button on top of this file")
 		write_there(
 			sprintf(
 				"# Note that you'll need to upload the whole package to %s",
 				service
 			)
 		)
-		write_there(
-			""
-		)
+		write_there("")
 		write_there(
 			"pkgload::load_all(export_all = FALSE,helpers = FALSE,attach_testthat = FALSE)"
 		)
-		write_there(
-			"options( \"golem.app.prod\" = TRUE)"
-		)
+		write_there("options( \"golem.app.prod\" = TRUE)")
 		write_there(
 			sprintf(
 				"%s::run_app() # add parameters here (if any)",
@@ -85,19 +55,13 @@ add_rstudio_files <- function(
 		)
 
 		# We add {pkgload} as a dep because it's required to deploy on Connect & stuff
-		usethis_use_package(
-			"pkgload"
-		)
+		usethis_use_package("pkgload")
 
-		cat_created(
-			where
-		)
+		cat_created(where)
 		cli_alert_info(
 			paste0(
 				"To deploy, run: ",
-				cli::style_bold(
-					cli::col_yellow("rsconnect::deployApp()")
-				),
+				cli::style_bold(cli::col_yellow("rsconnect::deployApp()")),
 				"."
 			)
 		)
@@ -118,9 +82,7 @@ add_rstudio_files <- function(
 			open
 		)
 	} else {
-		cli_alert_info(
-			"The 'app.R'-file already exists."
-		)
+		cli_alert_info("The 'app.R'-file already exists.")
 		open_or_go_to(
 			where = where,
 			open_file = open
@@ -179,9 +141,7 @@ add_positconnect_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_rstudio_files(
@@ -201,9 +161,7 @@ add_shinyappsio_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_rstudio_files(
@@ -223,9 +181,7 @@ add_shinyserver_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_rstudio_files(
@@ -245,9 +201,7 @@ add_rscignore_file <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	min_rsc <- "0.8.25"
@@ -255,47 +209,27 @@ add_rscignore_file <- function(
 		"rsconnect",
 		version = min_rsc
 	)
-	if (
-		isFALSE(
-			check_min_rsc
-		)
-	) {
+	if (isFALSE(check_min_rsc)) {
 		cli_alert_warning(
 			sprintf(
 				"Not creating '.rscignore'. Required 'rsconnect' version >= %s!",
 				min_rsc
 			)
 		)
-		return(
-			invisible(
-				golem_wd
-			)
-		)
+		return(invisible(golem_wd))
 	}
 
 	where <- fs_path(
 		golem_wd,
 		".rscignore"
 	)
-	if (
-		isTRUE(
-			fs_file_exists(
-				where
-			)
-		)
-	) {
-		cli_alert_info(
-			"The '.rscignore'-file already exists."
-		)
+	if (isTRUE(fs_file_exists(where))) {
+		cli_alert_info("The '.rscignore'-file already exists.")
 		open_or_go_to(
 			where = where,
 			open_file = open
 		)
-		return(
-			invisible(
-				golem_wd
-			)
-		)
+		return(invisible(golem_wd))
 	}
 	list_exclusion_defaults <- c(
 		".here",
@@ -318,16 +252,8 @@ add_rscignore_file <- function(
 		text = list_exclusion_defaults,
 		con = where
 	)
-	usethis_use_build_ignore(
-		".rscignore"
-	)
+	usethis_use_build_ignore(".rscignore")
 
-	cat_created(
-		where
-	)
-	return(
-		invisible(
-			golem_wd
-		)
-	)
+	cat_created(where)
+	return(invisible(golem_wd))
 }

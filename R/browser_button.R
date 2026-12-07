@@ -15,46 +15,16 @@ browser_button <- function() {
 		old = "browser_button",
 		msg = "browser_button() is currently soft deprecated and will be removed in future versions of {golem}."
 	)
-	cli_cat_rule(
-		"To be copied in your UI"
-	)
-	cli_cat_line(
-		cli_darkgrey(
-			'actionButton("browser", "browser"),'
-		)
-	)
-	cli_cat_line(
-		cli_darkgrey(
-			'tags$script("$(\'#browser\').hide();")'
-		)
-	)
+	cli_cat_rule("To be copied in your UI")
+	cli_cat_line(cli_darkgrey('actionButton("browser", "browser"),'))
+	cli_cat_line(cli_darkgrey('tags$script("$(\'#browser\').hide();")'))
 	cli_cat_line()
-	cli_cat_rule(
-		"To be copied in your server"
-	)
-	cli_cat_line(
-		cli_darkgrey(
-			"observeEvent(input$browser,{"
-		)
-	)
-	cli_cat_line(
-		cli_darkgrey(
-			"  browser()"
-		)
-	)
-	cli_cat_line(
-		cli_darkgrey(
-			"})"
-		)
-	)
+	cli_cat_rule("To be copied in your server")
+	cli_cat_line(cli_darkgrey("observeEvent(input$browser,{"))
+	cli_cat_line(cli_darkgrey("  browser()"))
+	cli_cat_line(cli_darkgrey("})"))
 	cli_cat_line()
-	cli_cat_line(
-		"By default, this button will be hidden."
-	)
-	cli_cat_line(
-		"To show it, open your web browser JavaScript console"
-	)
-	cli_cat_line(
-		"And run $('#browser').show();"
-	)
+	cli_cat_line("By default, this button will be hidden.")
+	cli_cat_line("To show it, open your web browser JavaScript console")
+	cli_cat_line("And run $('#browser').show();")
 }

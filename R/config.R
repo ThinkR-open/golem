@@ -12,34 +12,17 @@ guess_where_config <- function(
 	file = "inst/golem-config.yml"
 ) {
 	# Case one: Env var is set, and if the file does not exist hard stop
-	if (
-		Sys.getenv(
-			"GOLEM_CONFIG_PATH"
-		) !=
-			""
-	) {
-		path_to_config <- fs_path_abs(
-			Sys.getenv(
-				"GOLEM_CONFIG_PATH"
-			)
-		)
-		if (
-			!fs_file_exists(
-				path_to_config
-			)
-		) {
+	if (Sys.getenv("GOLEM_CONFIG_PATH") != "") {
+		path_to_config <- fs_path_abs(Sys.getenv("GOLEM_CONFIG_PATH"))
+		if (!fs_file_exists(path_to_config)) {
 			msg_err <- paste(
 				"`GOLEM_CONFIG_PATH` is set, but we were unable to locate",
 				"a config file using this environment variable.\n",
 				"Check for typos and set the environment variable to a valid path."
 			)
-			stop(
-				msg_err
-			)
+			stop(msg_err)
 		}
-		return(
-			path_to_config
-		)
+		return(path_to_config)
 	}
 
 	# Case two: Env var not set, we default to the
@@ -49,28 +32,18 @@ guess_where_config <- function(
 		file
 	)
 
-	if (
-		!fs_file_exists(
-			path_to_config
-		)
-	) {
+	if (!fs_file_exists(path_to_config)) {
 		msg_err <- paste0(
 			"Unable to locate a config file from the default location.",
 			"Please restore this file or use the 'GOLEM_CONFIG_PATH' environment variable to
       set a custom path to the config file.\n",
 			"The default path is: ",
-			fs_path_abs(
-				path_to_config
-			)
+			fs_path_abs(path_to_config)
 		)
-		stop(
-			msg_err
-		)
+		stop(msg_err)
 	}
 
-	return(
-		path_to_config
-	)
+	return(path_to_config)
 }
 #' Return path to the `{golem}` config-file
 #'
@@ -96,16 +69,12 @@ get_current_config <- function(
 	path = getwd()
 ) {
 	# We check whether we can guess where the config file is
-	path_conf <- guess_where_config(
-		path
-	)
+	path_conf <- guess_where_config(path)
 
 	# 2025-06-05
 	# There used to be a copy skeleton mechanism but I feel like
 	# we should not support this
-	return(
-		path_conf
-	)
+	return(path_conf)
 }
 
 
@@ -120,9 +89,7 @@ ask_golem_creation_upon_config <- function(
 	yesno(
 		sprintf(
 			msg,
-			basename(
-				pth
-			)
+			basename(pth)
 		)
 	)
 }
@@ -137,18 +104,14 @@ change_app_config_name <- function(
 ) {
 	signal_arg_is_deprecated(
 		path,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
 	pth <- fs_path(
 		golem_wd,
 		"R",
 		"app_config.R"
 	)
-	app_config <- readLines(
-		pth
-	)
+	app_config <- readLines(pth)
 
 	where_system.file <- grep(
 		"system.file",

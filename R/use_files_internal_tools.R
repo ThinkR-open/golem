@@ -9,9 +9,7 @@ copy_internal_file <- function(
 		where
 	)
 
-	cat_copied(
-		where
-	)
+	cat_copied(where)
 }
 
 check_file_has_the_correct_extension <- function(
@@ -22,15 +20,8 @@ check_file_has_the_correct_extension <- function(
 		"html"
 	)
 ) {
-	type <- match.arg(
-		type
-	)
-	if (
-		file_ext(
-			path
-		) !=
-			type
-	) {
+	type <- match.arg(type)
+	if (file_ext(path) != type) {
 		cli_abort(
 			paste0(
 				"File not added (URL must end with .",
@@ -50,21 +41,9 @@ perform_checks_and_copy_if_everything_is_ok <- function(
 	name,
 	open
 ) {
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
-	if (
-		is.null(
-			file_type
-		)
-	) {
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
+	if (is.null(file_type)) {
 		name <- build_name(
 			name,
 			path_to_copy_from,
@@ -92,12 +71,8 @@ perform_checks_and_copy_if_everything_is_ok <- function(
 			)
 		)
 	}
-	check_directory_exists(
-		directory_to_copy_to
-	)
-	check_file_exists(
-		where_to_copy_to
-	)
+	check_directory_exists(directory_to_copy_to)
+	check_file_exists(where_to_copy_to)
 	copy_internal_file(
 		path_to_copy_from,
 		where_to_copy_to

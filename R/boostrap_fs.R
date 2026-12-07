@@ -12,9 +12,7 @@ fs_dir_exists <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::dir_exists(
-		path
-	)
+	fs::dir_exists(path)
 }
 
 fs_dir_create <- function(
@@ -38,45 +36,35 @@ fs_file_create <- function(
 	where
 ) {
 	check_fs_installed()
-	fs::file_create(
-		where
-	)
+	fs::file_create(where)
 }
 
 fs_dir_delete <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::dir_delete(
-		path
-	)
+	fs::dir_delete(path)
 }
 
 fs_file_delete <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::file_delete(
-		path
-	)
+	fs::file_delete(path)
 }
 
 fs_file_exists <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::file_exists(
-		path
-	)
+	fs::file_exists(path)
 }
 
 fs_path_abs <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::path_abs(
-		path
-	)
+	fs::path_abs(path)
 }
 
 fs_path <- function(
@@ -144,16 +132,12 @@ fs_path_file <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::path_file(
-		path
-	)
+	fs::path_file(path)
 }
 
 fs_path_dir <- function(
 	path
 ) {
 	check_fs_installed()
-	fs::path_dir(
-		path
-	)
+	fs::path_dir(path)
 }

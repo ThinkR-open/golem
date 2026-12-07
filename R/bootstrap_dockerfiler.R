@@ -14,9 +14,7 @@ dockerfiler_dock_from_renv <- function(
 	FROM = "rocker/r-base",
 	AS = NULL,
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	extra_sysreqs = NULL
 ) {
@@ -43,9 +41,7 @@ dockerfiler_dock_from_desc <- function(
 	),
 	AS = NULL,
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	update_tar_gz = TRUE,
 	build_from_source = TRUE,

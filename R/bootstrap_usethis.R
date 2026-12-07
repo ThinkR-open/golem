@@ -14,9 +14,7 @@ usethis_use_build_ignore <- function(
 	files,
 	escape = TRUE
 ) {
-	check_usethis_installed(
-		reason = "to ignore files in the build."
-	)
+	check_usethis_installed(reason = "to ignore files in the build.")
 	usethis::use_build_ignore(
 		files,
 		escape
@@ -27,9 +25,7 @@ usethis_use_package <- function(
 	type = "Imports",
 	min_version = NULL
 ) {
-	check_usethis_installed(
-		reason = "to add dependencies to DESCRIPTION."
-	)
+	check_usethis_installed(reason = "to add dependencies to DESCRIPTION.")
 	usethis::use_package(
 		package,
 		type,
@@ -41,9 +37,7 @@ usethis_proj_set <- function(
 	path = ".",
 	force = FALSE
 ) {
-	check_usethis_installed(
-		reason = "to set project."
-	)
+	check_usethis_installed(reason = "to set project.")
 	usethis::proj_set(
 		path,
 		force
@@ -53,9 +47,7 @@ usethis_use_testthat <- function(
 	edition = NULL,
 	parallel = FALSE
 ) {
-	check_usethis_installed(
-		reason = "to add {testthat} infrastructure."
-	)
+	check_usethis_installed(reason = "to add {testthat} infrastructure.")
 	usethis::use_testthat(
 		edition,
 		parallel
@@ -65,9 +57,7 @@ usethis_use_test <- function(
 	name = NULL,
 	open = rlang::is_interactive()
 ) {
-	check_usethis_installed(
-		reason = "to add tests."
-	)
+	check_usethis_installed(reason = "to add tests.")
 	usethis::use_test(
 		name,
 		open
@@ -79,9 +69,7 @@ usethis_use_spell_check <- function(
 	lang = "en-US",
 	error = FALSE
 ) {
-	check_usethis_installed(
-		reason = "to add spellcheck."
-	)
+	check_usethis_installed(reason = "to add spellcheck.")
 	usethis::use_spell_check(
 		vignettes,
 		lang,
@@ -92,10 +80,6 @@ usethis_use_spell_check <- function(
 usethis_use_readme_rmd <- function(
 	open = rlang::is_interactive()
 ) {
-	check_usethis_installed(
-		reason = "to create a readme."
-	)
-	usethis::use_readme_rmd(
-		open = open
-	)
+	check_usethis_installed(reason = "to create a readme.")
+	usethis::use_readme_rmd(open = open)
 }

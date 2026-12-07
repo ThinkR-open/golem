@@ -12,33 +12,17 @@ rstudioapi_navigateToFile <- function(
 	output
 ) {
 	# Don't suggest to install
-	if (
-		rlang::is_installed(
-			"rstudioapi"
-		)
-	) {
+	if (rlang::is_installed("rstudioapi")) {
 		if (
 			rstudioapi::isAvailable() &
-				rstudioapi::hasFun(
-					"navigateToFile"
-				)
+				rstudioapi::hasFun("navigateToFile")
 		) {
-			rstudioapi::navigateToFile(
-				output
-			)
+			rstudioapi::navigateToFile(output)
 		} else {
-			try(
-				file.edit(
-					output
-				)
-			)
+			try(file.edit(output))
 		}
 	} else {
-		try(
-			file.edit(
-				output
-			)
-		)
+		try(file.edit(output))
 	}
 }
 
@@ -46,14 +30,8 @@ rstudioapi_hasFun <- function(fun) {
 	# Default to FALSE so that it's FALSE
 	# If package is not installed
 	hasFun <- FALSE
-	if (
-		rlang::is_installed(
-			"rstudioapi"
-		)
-	) {
-		hasFun <- rstudioapi::hasFun(
-			fun
-		)
+	if (rlang::is_installed("rstudioapi")) {
+		hasFun <- rstudioapi::hasFun(fun)
 	}
 	hasFun
 }

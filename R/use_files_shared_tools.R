@@ -3,38 +3,20 @@ build_name <- function(
 	url,
 	with_ext = FALSE
 ) {
-	if (
-		is.null(
-			name
-		)
-	) {
-		name <- basename(
-			url
-		)
+	if (is.null(name)) {
+		name <- basename(url)
 	}
-	check_name_length_is_one(
-		name
-	)
+	check_name_length_is_one(name)
 	if (with_ext) {
-		return(
-			name
-		)
+		return(name)
 	}
-	return(
-		file_path_sans_ext(
-			name
-		)
-	)
+	return(file_path_sans_ext(name))
 }
 
 check_directory_exists <- function(
 	dir
 ) {
-	if (
-		!fs_dir_exists(
-			dir
-		)
-	) {
+	if (!fs_dir_exists(dir)) {
 		cli_abort(
 			sprintf(
 				"The %s directory is required but does not exist.\n\nYou can create it with:\ndir.create('%s', recursive = TRUE)",
@@ -53,11 +35,7 @@ check_file_exists <- function(
 	if (isTRUE(replace)) {
 		return(invisible(NULL))
 	}
-	if (
-		fs_file_exists(
-			where
-		)
-	) {
+	if (fs_file_exists(where)) {
 		msg <- sprintf(
 			"%s already exists.\n\nYou can delete it with:\nunlink('%s', recursive = TRUE).",
 			where,

@@ -15,29 +15,15 @@ add_r_files <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	check_name_length_is_one(
-		name
-	)
+	check_name_length_is_one(name)
 
-	name <- sanitize_r_name(file_path_sans_ext(
-		name
-	))
+	name <- sanitize_r_name(file_path_sans_ext(name))
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 
 	dir_created <- create_if_needed(
 		"R",
@@ -46,26 +32,14 @@ add_r_files <- function(
 
 	if (!dir_created) {
 		cat_dir_necessary()
-		return(
-			invisible(
-				FALSE
-			)
-		)
+		return(invisible(FALSE))
 	}
 
-	if (
-		!is.null(
-			module
-		)
-	) {
+	if (!is.null(module)) {
 		# Remove the extension if any
-		module <- file_path_sans_ext(
-			module
-		)
+		module <- file_path_sans_ext(module)
 		# Remove the "mod_" if any
-		module <- mod_remove(
-			module
-		)
+		module <- mod_remove(module)
 		if (
 			!is_existing_module(
 				module,
@@ -126,28 +100,16 @@ add_r_files <- function(
 	}
 	where <- fs_path("R", tmp_name)
 
-	if (
-		!fs_file_exists(
-			where
-		)
-	) {
-		fs_file_create(
-			where
-		)
+	if (!fs_file_exists(where)) {
+		fs_file_create(where)
 
 		if (
-			fs_file_exists(
-				where
-			) &
-				is.null(
-					module
-				)
+			fs_file_exists(where) &
+				is.null(module)
 		) {
 			if (
 				ext == "fct" &&
-					!is.null(
-						template
-					)
+					!is.null(template)
 			) {
 				template(
 					name = name,
@@ -165,9 +127,7 @@ add_r_files <- function(
 			}
 		}
 
-		cat_created(
-			where
-		)
+		cat_created(where)
 	} else {
 		file_already_there_dance(
 			where = where,
@@ -177,11 +137,7 @@ add_r_files <- function(
 
 	if (with_test) {
 		usethis_use_test(
-			basename(
-				file_path_sans_ext(
-					where
-				)
-			),
+			basename(file_path_sans_ext(where)),
 			open = open
 		)
 	}
@@ -225,9 +181,7 @@ add_fct <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_r_files(
@@ -257,9 +211,7 @@ add_utils <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_r_files(
@@ -287,9 +239,7 @@ add_r6 <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	add_r_files(
@@ -346,9 +296,7 @@ fct_template <- function(
 	export = FALSE,
 	...
 ) {
-	write_there <- write_there_builder(
-		path
-	)
+	write_there <- write_there_builder(path)
 
 	write_there(
 		sprintf(
@@ -356,29 +304,17 @@ fct_template <- function(
 			name
 		)
 	)
-	write_there(
-		"#'"
-	)
-	write_there(
-		"#' @description A fct function"
-	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
+	write_there("#' @description A fct function")
+	write_there("#'")
 	write_there(
 		"#' @return The return value, if any, from executing the function."
 	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
 	if (export) {
-		write_there(
-			"#' @export"
-		)
+		write_there("#' @export")
 	} else {
-		write_there(
-			"#' @noRd"
-		)
+		write_there("#' @noRd")
 	}
 	write_there(
 		paste(
@@ -386,9 +322,7 @@ fct_template <- function(
 			"<- function() {"
 		)
 	)
-	write_there(
-		"}"
-	)
+	write_there("}")
 }
 
 #' Append roxygen comments to `fct_` and `utils_` files
@@ -408,9 +342,7 @@ append_roxygen_comment <- function(
 	ext,
 	export = FALSE
 ) {
-	write_there <- write_there_builder(
-		path
-	)
+	write_there <- write_there_builder(path)
 
 	file_type <- " "
 
@@ -432,18 +364,14 @@ append_roxygen_comment <- function(
 			name
 		)
 	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
 	write_there(
 		sprintf(
 			"#' @description A %s function",
 			ext
 		)
 	)
-	write_there(
-		"#'"
-	)
+	write_there("#'")
 	if (!(file_type == "R6")) {
 		write_there(
 			sprintf(
@@ -451,18 +379,12 @@ append_roxygen_comment <- function(
 				file_type
 			)
 		)
-		write_there(
-			"#'"
-		)
+		write_there("#'")
 	}
 	if (export) {
-		write_there(
-			"#' @export"
-		)
+		write_there("#' @export")
 	} else {
-		write_there(
-			"#' @noRd"
-		)
+		write_there("#' @noRd")
 	}
 	if (file_type == "function") {
 		write_there(
@@ -471,9 +393,7 @@ append_roxygen_comment <- function(
 				"<- function() {"
 			)
 		)
-		write_there(
-			"}"
-		)
+		write_there("}")
 	}
 	if (file_type == "R6") {
 		write_there(
@@ -489,11 +409,7 @@ append_roxygen_comment <- function(
 				"',"
 			)
 		)
-		write_there(
-			"  public = list()"
-		)
-		write_there(
-			")"
-		)
+		write_there("  public = list()")
+		write_there(")")
 	}
 }

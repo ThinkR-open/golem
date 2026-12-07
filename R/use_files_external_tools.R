@@ -6,15 +6,8 @@ check_url_has_the_correct_extension <- function(
 		"html"
 	)
 ) {
-	type <- match.arg(
-		type
-	)
-	if (
-		file_ext(
-			url
-		) !=
-			type
-	) {
+	type <- match.arg(type)
+	if (file_ext(url) != type) {
 		cli_abort(
 			paste0(
 				"File not added (URL must end with .",
@@ -35,9 +28,7 @@ download_external <- function(
 		url_to_download_from,
 		where_to_download
 	)
-	cat_downloaded(
-		where_to_download
-	)
+	cat_downloaded(where_to_download)
 }
 
 unzip_bundled_html <- function(
@@ -99,30 +90,16 @@ perform_checks_and_download_if_everything_is_ok <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 	name <- build_name(
 		name,
 		url_to_download_from
 	)
-	if (
-		is.null(
-			file_type
-		)
-	) {
+	if (is.null(file_type)) {
 		where_to_download_to <- fs_path(
 			directory_to_download_to,
 			name
@@ -141,9 +118,7 @@ perform_checks_and_download_if_everything_is_ok <- function(
 			)
 		)
 	}
-	check_directory_exists(
-		directory_to_download_to
-	)
+	check_directory_exists(directory_to_download_to)
 	check_file_exists(
 		where_to_download_to,
 		replace = replace,

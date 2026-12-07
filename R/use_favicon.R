@@ -24,25 +24,17 @@ use_favicon <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	if (
-		missing(
-			path
-		)
-	) {
+	if (missing(path)) {
 		path <- golem_sys(
 			"shinyexample/inst/app/www",
 			"favicon.ico"
 		)
 	}
 
-	ext <- file_ext(
-		path
-	)
+	ext <- file_ext(path)
 
 	stop_if_not(
 		ext,
@@ -54,16 +46,12 @@ use_favicon <- function(
 		"favicon must have .ico or .png extension"
 	)
 
-	local <- fs_file_exists(
-		path
-	)
+	local <- fs_file_exists(path)
 
 	if (!local) {
 		if (getRversion() >= "3.5") {
 			try_online <- attempt::attempt(
-				curl_get_headers(
-					path
-				),
+				curl_get_headers(path),
 				silent = TRUE
 			)
 			attempt::stop_if(
@@ -95,27 +83,15 @@ use_favicon <- function(
 			destfile,
 			method = method
 		)
-		path <- fs_path_abs(
-			destfile
-		)
+		path <- fs_path_abs(destfile)
 	}
 
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
 
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	on.exit(setwd(old))
 
 	to <- fs_path(
-		fs_path_abs(
-			golem_wd
-		),
+		fs_path_abs(golem_wd),
 		"inst/app/www",
 		sprintf(
 			"favicon.%s",
@@ -154,20 +130,14 @@ use_favicon <- function(
 remove_favicon <- function(
 	path = "inst/app/www/favicon.ico"
 ) {
-	if (
-		fs_file_exists(
-			path
-		)
-	) {
+	if (fs_file_exists(path)) {
 		cli_alert_success(
 			sprintf(
 				"Removed favicon at %s.",
 				path
 			)
 		)
-		fs_file_delete(
-			path
-		)
+		fs_file_delete(path)
 	} else {
 		cli_alert_warning(
 			sprintf(

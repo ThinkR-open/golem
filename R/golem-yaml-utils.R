@@ -31,9 +31,7 @@ find_and_tag_exprs <- function(
 	)
 
 	expr_list <- lapply(
-		names(
-			conf
-		),
+		names(conf),
 		function(
 			x
 		) {
@@ -41,20 +39,13 @@ find_and_tag_exprs <- function(
 		}
 	)
 
-	names(
-		expr_list
-	) <- names(
-		conf
-	)
+	names(expr_list) <- names(conf)
 
 	expr_list <- Filter(
 		function(
 			x
 		) {
-			length(
-				x
-			) >
-				0
+			length(x) > 0
 		},
 		expr_list
 	)
@@ -93,14 +84,10 @@ amend_golem_config <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	conf_path <- get_current_config(
-		golem_wd
-	)
+	conf_path <- get_current_config(golem_wd)
 
 	stop_if(
 		conf_path,
@@ -113,9 +100,7 @@ amend_golem_config <- function(
 		fun = cli_alert_success
 	) {
 		if (talkative) {
-			fun(
-				...
-			)
+			fun(...)
 		}
 	}
 
@@ -134,9 +119,7 @@ amend_golem_config <- function(
 		)
 	}
 
-	conf <- find_and_tag_exprs(
-		conf_path
-	)
+	conf <- find_and_tag_exprs(conf_path)
 	conf[[config]][[key]] <- value
 
 	write_yaml(
@@ -144,7 +127,5 @@ amend_golem_config <- function(
 		conf_path
 	)
 
-	invisible(
-		TRUE
-	)
+	invisible(TRUE)
 }
