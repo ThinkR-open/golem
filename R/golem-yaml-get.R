@@ -15,13 +15,9 @@ get_golem_things <- function(
 ) {
 	signal_arg_is_deprecated(
 		path,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
-	conf_path <- get_current_config(
-		golem_wd
-	)
+	conf_path <- get_current_config(golem_wd)
 	stop_if(
 		conf_path,
 		is.null,
@@ -33,18 +29,10 @@ get_golem_things <- function(
 		file = conf_path,
 		use_parent = TRUE
 	)
-	if (
-		is.null(
-			res
-		)
-	) {
-		res <- fall_back_fun(
-			golem_wd
-		)
+	if (is.null(res)) {
+		res <- fall_back_fun(golem_wd)
 	}
-	return(
-		res
-	)
+	return(res)
 }
 
 #' @export
@@ -56,18 +44,14 @@ get_golem_wd <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		first_arg = "pkg"
 	)
 	get_golem_things(
 		value = "golem_wd",
 		config = "dev",
 		use_parent = use_parent,
-		golem_wd = fs_path_abs(
-			golem_wd
-		),
+		golem_wd = fs_path_abs(golem_wd),
 		fall_back_fun = golem::pkg_path
 	)
 }
@@ -88,18 +72,14 @@ get_golem_name <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		first_arg = "pkg"
 	)
 	get_golem_things(
 		value = "golem_name",
 		config = config,
 		use_parent = use_parent,
-		golem_wd = fs_path_abs(
-			golem_wd
-		),
+		golem_wd = fs_path_abs(golem_wd),
 		fall_back_fun = golem::pkg_name
 	)
 }
@@ -120,18 +100,14 @@ get_golem_version <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		first_arg = "pkg"
 	)
 	get_golem_things(
 		value = "golem_version",
 		config = config,
 		use_parent = use_parent,
-		golem_wd = fs_path_abs(
-			golem_wd
-		),
+		golem_wd = fs_path_abs(golem_wd),
 		fall_back_fun = golem::pkg_version
 	)
 }

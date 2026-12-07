@@ -35,18 +35,9 @@ bundle_resources <- function(
 	activate_js = TRUE
 ) {
 	res <- list()
-	if (
-		length(
-			list.files(
-				path
-			)
-		) >
-			0
-	) {
+	if (length(list.files(path)) > 0) {
 		res[[
-			length(
-				res
-			) +
+			length(res) +
 				1
 		]] <- htmltools::htmlDependency(
 			name,
@@ -62,16 +53,10 @@ bundle_resources <- function(
 				meta
 			),
 			head = c(
-				as.character(
-					tags$title(
-						app_title
-					)
-				),
+				as.character(tags$title(app_title)),
 				{
 					if (activate_js) {
-						as.character(
-							golem::activate_js()
-						)
+						as.character(golem::activate_js())
 					}
 				},
 				head
@@ -88,16 +73,9 @@ bundle_resources <- function(
 			recursive = TRUE
 		)
 
-		if (
-			length(
-				css_list
-			) >
-				0
-		) {
+		if (length(css_list) > 0) {
 			css_nms <- paste0(
-				basename(
-					path
-				),
+				basename(path),
 				"/",
 				list.files(
 					path,
@@ -108,9 +86,7 @@ bundle_resources <- function(
 
 			for (i in css_nms) {
 				res[[
-					length(
-						res
-					) +
+					length(res) +
 						1
 				]] <- tags$link(
 					href = i,
@@ -122,15 +98,11 @@ bundle_resources <- function(
 
 	if (with_sparkles) {
 		res[[
-			length(
-				res
-			) +
+			length(res) +
 				1
 		]] <- htmlDependency(
 			"sparkles",
-			version = utils::packageVersion(
-				"golem"
-			),
+			version = utils::packageVersion("golem"),
 			src = system.file(
 				"utils",
 				package = "golem"

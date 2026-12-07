@@ -24,45 +24,25 @@ use_recommended_tests <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
 
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	on.exit(setwd(old))
 
 	if (
 		!fs_dir_exists(
 			fs_path(
-				fs_path_abs(
-					golem_wd
-				),
+				fs_path_abs(golem_wd),
 				"tests"
 			)
 		)
 	) {
-		without_warning(
-			usethis_use_testthat
-		)()
+		without_warning(usethis_use_testthat)()
 	}
-	if (
-		!requireNamespace(
-			"processx"
-		)
-	) {
-		stop(
-			"Please install the {processx} package to add the recommended tests."
-		)
+	if (!requireNamespace("processx")) {
+		stop("Please install the {processx} package to add the recommended tests.")
 	}
 
 	stop_if(
@@ -96,7 +76,5 @@ use_recommended_tests <- function(
 			error = error
 		)
 	}
-	cli_alert_success(
-		"Tests added."
-	)
+	cli_alert_success("Tests added.")
 }

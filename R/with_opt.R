@@ -56,12 +56,7 @@ with_golem_options <- function(
 	# On shiny server, Connect & shinyapp.io, print should be turned off,
 	# as it would throw an error
 
-	if (
-		Sys.getenv(
-			"SHINY_PORT"
-		) !=
-			""
-	) {
+	if (Sys.getenv("SHINY_PORT") != "") {
 		print <- FALSE
 	}
 
@@ -69,9 +64,7 @@ with_golem_options <- function(
 	# application object, but for corner cases like direct shinyApp
 	# object manipulation, this feature can be turned on
 	if (print) {
-		print(
-			app
-		)
+		print(app)
 	} else {
 		app
 	}
@@ -137,18 +130,10 @@ with_golem_options <- function(
 #' }
 #'
 get_golem_options <- function(which = NULL) {
-	if (
-		is.null(
-			which
-		)
-	) {
-		getShinyOption(
-			"golem_options"
-		)
+	if (is.null(which)) {
+		getShinyOption("golem_options")
 	} else {
-		getShinyOption(
-			"golem_options"
-		)[[
+		getShinyOption("golem_options")[[
 			which
 		]]
 	}

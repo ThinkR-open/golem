@@ -14,7 +14,5 @@ testthat_expect_snapshot <- function(
 	...
 ) {
 	check_testthat_installed()
-	testthat::expect_snapshot(
-		...
-	)
+	testthat::expect_snapshot(...)
 }

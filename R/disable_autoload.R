@@ -15,9 +15,7 @@ disable_autoload <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	fls <- fs_path(
@@ -25,29 +23,15 @@ disable_autoload <- function(
 		"R",
 		"_disable_autoload.R"
 	)
-	if (
-		fs_file_exists(
-			fls
-		)
-	) {
-		cli_alert_info(
-			"_disable_autoload.R already exists, skipping its creation."
-		)
+	if (fs_file_exists(fls)) {
+		cli_alert_info("_disable_autoload.R already exists, skipping its creation.")
 	} else {
-		cli_cat_rule(
-			"Creating _disable_autoload.R"
-		)
+		cli_cat_rule("Creating _disable_autoload.R")
 		write(
 			"# Disabling shiny autoload\n\n# See ?shiny::loadSupport for more information",
 			fls
 		)
-		cli_alert_success(
-			"Created."
-		)
+		cli_alert_success("Created.")
 	}
-	return(
-		invisible(
-			fls
-		)
-	)
+	return(invisible(fls))
 }

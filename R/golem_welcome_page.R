@@ -126,9 +126,7 @@ golem_welcome_page <- function() {
 			tags$div(
 				class = "title",
 				style = "",
-				tags$h1(
-					"Welcome to your {golem} app!"
-				)
+				tags$h1("Welcome to your {golem} app!")
 			),
 			tags$div(
 				class = "golem_section",

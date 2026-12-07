@@ -11,18 +11,14 @@ desc_description <- function(
 	file
 ) {
 	check_desc_installed()
-	desc::description$new(
-		file = file
-	)
+	desc::description$new(file = file)
 }
 
 desc_get <- function(
 	keys
 ) {
 	check_desc_installed()
-	desc::desc_get(
-		keys
-	)
+	desc::desc_get(keys)
 }
 
 desc_get_version <- function() {
@@ -34,9 +30,7 @@ desc_get_deps <- function(
 	file = NULL
 ) {
 	check_desc_installed()
-	desc::desc_get_deps(
-		file
-	)
+	desc::desc_get_deps(file)
 }
 
 desc_set_dep <- function(
@@ -56,9 +50,7 @@ desc_get_field <- function(
 	key
 ) {
 	check_desc_installed()
-	desc::desc_get_field(
-		key
-	)
+	desc::desc_get_field(key)
 }
 
 desc_get_author <- function() {

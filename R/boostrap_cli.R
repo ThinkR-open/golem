@@ -16,9 +16,7 @@ cli_cat_line <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cat_line(
-			...
-		)
+		cli::cat_line(...)
 	})
 }
 
@@ -28,9 +26,7 @@ cli_cat_rule <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cat_rule(
-			...
-		)
+		cli::cat_rule(...)
 	})
 }
 
@@ -40,9 +36,7 @@ cli_alert <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_alert(
-			...
-		)
+		cli::cli_alert(...)
 	})
 }
 
@@ -52,9 +46,7 @@ cli_alert_info <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_alert_info(
-			...
-		)
+		cli::cli_alert_info(...)
 	})
 }
 
@@ -64,9 +56,7 @@ cli_alert_success <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_alert_success(
-			...
-		)
+		cli::cli_alert_success(...)
 	})
 }
 
@@ -76,9 +66,7 @@ cli_alert_danger <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_alert_danger(
-			...
-		)
+		cli::cli_alert_danger(...)
 	})
 }
 
@@ -88,9 +76,7 @@ cli_alert_warning <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_alert_warning(
-			...
-		)
+		cli::cli_alert_warning(...)
 	})
 }
 
@@ -100,9 +86,7 @@ cli_progress_bar <- function(
 	do_if_unquiet({
 		check_cli_installed()
 
-		cli::cli_progress_bar(
-			...
-		)
+		cli::cli_progress_bar(...)
 	})
 }
 
@@ -151,19 +135,13 @@ cli_progress_done <- function(
 cli_abort <- function(
 	message
 ) {
-	if (
-		rlang::is_installed(
-			"cli"
-		)
-	) {
+	if (rlang::is_installed("cli")) {
 		cli::cli_abort(
 			message = message,
 			call = NULL
 		)
 	} else {
-		stop(
-			message
-		)
+		stop(message)
 	}
 }
 
@@ -171,8 +149,6 @@ cli_darkgrey <- function(
 	...
 ) {
 	check_cli_installed()
-	tmp_fun <- cli::make_ansi_style(
-		"darkgrey"
-	)
+	tmp_fun <- cli::make_ansi_style("darkgrey")
 	tmp_fun(...)
 }

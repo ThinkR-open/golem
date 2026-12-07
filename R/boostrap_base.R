@@ -3,15 +3,11 @@
 curl_get_headers <- function(
 	...
 ) {
-	curlGetHeaders(
-		...
-	)
+	curlGetHeaders(...)
 }
 
 utils_download_file <- function(
 	...
 ) {
-	utils::download.file(
-		...
-	)
+	utils::download.file(...)
 }

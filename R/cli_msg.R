@@ -2,15 +2,11 @@
 # - basic cli wrappers for standard messages
 # - more elaborate messaging and dance type functions
 cat_dir_necessary <- function() {
-	cli_alert_warning(
-		"File not added (needs a valid directory)."
-	)
+	cli_alert_warning("File not added (needs a valid directory).")
 }
 
 cat_start_download <- function() {
-	cli_alert(
-		"Initiating file download."
-	)
+	cli_alert("Initiating file download.")
 }
 
 cat_downloaded <- function(
@@ -27,15 +23,11 @@ cat_downloaded <- function(
 }
 
 cat_start_copy <- function() {
-	cli_alert(
-		"Copying file."
-	)
+	cli_alert("Copying file.")
 }
 
 cat_start_unzip <- function() {
-	cli_alert(
-		"Unzipping file."
-	)
+	cli_alert("Unzipping file.")
 }
 
 cat_copied <- function(
@@ -94,11 +86,7 @@ after_creation_message_js <- function(
 	dir,
 	name
 ) {
-	if (
-		desc_exist(
-			golem_wd
-		)
-	) {
+	if (desc_exist(golem_wd)) {
 		if (
 			fs_path_abs(dir) != fs_path_abs("inst/app/www") &&
 				utils::packageVersion("golem") < "0.2.0"
@@ -146,9 +134,7 @@ after_creation_message_html_template <- function(
 		cli_cat_line(
 			"To use this html file as a template, add the following code in your UI:"
 		)
-		cli_cat_line(
-			cli_darkgrey("htmlTemplate(")
-		)
+		cli_cat_line(cli_darkgrey("htmlTemplate("))
 		cli_cat_line(
 			cli_darkgrey(
 				sprintf(
@@ -157,15 +143,9 @@ after_creation_message_html_template <- function(
 				)
 			)
 		)
-		cli_cat_line(
-			cli_darkgrey("    body = tagList()")
-		)
-		cli_cat_line(
-			cli_darkgrey("    # add here other template arguments")
-		)
-		cli_cat_line(
-			cli_darkgrey(")")
-		)
+		cli_cat_line(cli_darkgrey("    body = tagList()"))
+		cli_cat_line(cli_darkgrey("    # add here other template arguments"))
+		cli_cat_line(cli_darkgrey(")"))
 	})
 }
 
@@ -208,7 +188,5 @@ file_already_there_dance <- function(
 }
 
 cli_abort_dir_create <- function() {
-	cli_abort(
-		"The dir_create argument is deprecated."
-	)
+	cli_abort("The dir_create argument is deprecated.")
 }

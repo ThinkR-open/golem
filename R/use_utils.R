@@ -21,9 +21,7 @@ use_utils_ui <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	added <- use_utils(
@@ -33,18 +31,10 @@ use_utils_ui <- function(
 	)
 
 	if (added) {
-		cli_alert_success(
-			"Utils UI added."
-		)
+		cli_alert_success("Utils UI added.")
 
 		if (with_test) {
-			if (
-				!isTRUE(
-					fs_dir_exists(
-						"tests"
-					)
-				)
-			) {
+			if (!isTRUE(fs_dir_exists("tests"))) {
 				usethis_use_testthat()
 			}
 			pth <- fs_path(
@@ -53,19 +43,13 @@ use_utils_ui <- function(
 				"testthat",
 				"test-golem_utils_ui.R"
 			)
-			if (
-				file.exists(
-					pth
-				)
-			) {
+			if (file.exists(pth)) {
 				file_already_there_dance(
 					where = pth,
 					open_file = FALSE
 				)
 			} else {
-				use_utils_test_ui(
-					golem_wd = golem_wd
-				)
+				use_utils_test_ui(golem_wd = golem_wd)
 			}
 		}
 	}
@@ -80,9 +64,7 @@ use_utils_test_ui <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	added <- use_utils(
@@ -92,9 +74,7 @@ use_utils_test_ui <- function(
 	)
 
 	if (added) {
-		cli_alert_success(
-			"Tests on utils_ui added."
-		)
+		cli_alert_success("Tests on utils_ui added.")
 	}
 }
 
@@ -108,9 +88,7 @@ use_utils_server <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	added <- use_utils(
@@ -119,18 +97,10 @@ use_utils_server <- function(
 		golem_wd = golem_wd
 	)
 	if (added) {
-		cli_alert_success(
-			"Utils server added."
-		)
+		cli_alert_success("Utils server added.")
 
 		if (with_test) {
-			if (
-				!isTRUE(
-					fs_dir_exists(
-						"tests"
-					)
-				)
-			) {
+			if (!isTRUE(fs_dir_exists("tests"))) {
 				usethis_use_testthat()
 			}
 			pth <- fs_path(
@@ -139,19 +109,13 @@ use_utils_server <- function(
 				"testthat",
 				"test-golem_utils_server.R"
 			)
-			if (
-				file.exists(
-					pth
-				)
-			) {
+			if (file.exists(pth)) {
 				file_already_there_dance(
 					where = pth,
 					open_file = FALSE
 				)
 			} else {
-				use_utils_test_server(
-					golem_wd = golem_wd
-				)
+				use_utils_test_server(golem_wd = golem_wd)
 			}
 		}
 	}
@@ -164,9 +128,7 @@ use_utils_test_ <- function(
 		"server"
 	)
 ) {
-	type <- match.arg(
-		type
-	)
+	type <- match.arg(type)
 	added <- use_utils(
 		file_name = sprintf(
 			"test-golem_utils_%s.R",
@@ -177,9 +139,7 @@ use_utils_test_ <- function(
 	)
 
 	if (added) {
-		cli_alert_success(
-			"Tests on utils_server added."
-		)
+		cli_alert_success("Tests on utils_server added.")
 	}
 }
 
@@ -191,9 +151,7 @@ use_utils_test_ui <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	use_utils_test_(
@@ -210,9 +168,7 @@ use_utils_test_server <- function(
 	warn_if_in_prod_mode()
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	use_utils_test_(
@@ -226,49 +182,29 @@ use_utils <- function(
 	folder_name,
 	golem_wd = get_golem_wd()
 ) {
-	old <- setwd(
-		fs_path_abs(
-			golem_wd
-		)
-	)
-	on.exit(
-		setwd(
-			old
-		)
-	)
+	old <- setwd(fs_path_abs(golem_wd))
+	on.exit(setwd(old))
 
 	destination <- fs_path(
-		fs_path_abs(
-			golem_wd
-		),
+		fs_path_abs(golem_wd),
 		folder_name,
 		file_name
 	)
 
-	if (
-		fs_file_exists(
-			destination
-		)
-	) {
+	if (fs_file_exists(destination)) {
 		cli_alert_info(
 			sprintf(
 				"[Skipped] %s already exists.",
-				basename(
-					destination
-				)
+				basename(destination)
 			)
 		)
 		cli_alert_warning(
 			sprintf(
 				"If you want replace it, remove the %s file first.",
-				basename(
-					destination
-				)
+				basename(destination)
 			)
 		)
-		return(
-			FALSE
-		)
+		return(FALSE)
 	} else {
 		fs_file_copy(
 			path = golem_sys(
@@ -277,11 +213,7 @@ use_utils <- function(
 			),
 			new_path = destination
 		)
-		cat_created(
-			destination
-		)
-		return(
-			TRUE
-		)
+		cat_created(destination)
+		return(TRUE)
 	}
 }
