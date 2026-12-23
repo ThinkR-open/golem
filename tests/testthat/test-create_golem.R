@@ -433,6 +433,131 @@ test_that("create_golem with git works", {
 	)
 })
 
+test_that("create_golem with git works on paths with spaces", {
+	skip_if_not(nzchar(Sys.which("git")), "git is not installed")
+	parent <- tempfile(
+		pattern = "golem dir with space "
+	)
+	dir.create(parent)
+	on.exit(
+		unlink(
+			parent,
+			TRUE,
+			TRUE
+		),
+		add = TRUE
+	)
+	dir <- file.path(
+		parent,
+		"app_git"
+	)
+
+	withr::with_options(
+		c(
+			"usethis.quiet" = TRUE
+		),
+		{
+			dir <- create_golem(
+				dir,
+				with_git = TRUE,
+				open = FALSE,
+				check_name = FALSE,
+				package_name = "testpkg"
+			)
+		}
+	)
+	expect_exists(
+		file.path(
+			dir,
+			".git"
+		)
+	)
+})
+
+test_that("create_golem restores working directory when project_hook fails", {
+	dir <- tempfile(
+		pattern = "golemhookfail"
+	)
+	old_wd <- normalizePath(getwd())
+	on.exit(setwd(old_wd), add = TRUE)
+	on.exit(
+		unlink(
+			dir,
+			TRUE,
+			TRUE
+		),
+		add = TRUE
+	)
+
+	withr::with_options(
+		c(
+			"usethis.quiet" = TRUE
+		),
+		{
+			expect_error(
+				create_golem(
+					dir,
+					open = FALSE,
+					check_name = FALSE,
+					project_hook = function(path, package_name, ...) {
+						stop("boom")
+					}
+				),
+				"boom"
+			)
+		}
+	)
+	expect_equal(
+		normalizePath(getwd()),
+		old_wd
+	)
+})
+
+test_that("create_golem with open = TRUE switches to project dir when RStudio is unavailable", {
+	dir <- tempfile(
+		pattern = "golemopen"
+	)
+	old_wd <- normalizePath(getwd())
+	on.exit(setwd(old_wd), add = TRUE)
+	on.exit(
+		unlink(
+			dir,
+			TRUE,
+			TRUE
+		),
+		add = TRUE
+	)
+
+	run_create <- function() {
+		withr::with_options(
+			c(
+				"usethis.quiet" = TRUE
+			),
+			{
+				create_golem(
+					dir,
+					open = TRUE,
+					check_name = FALSE,
+					package_name = "testpkg"
+				)
+			}
+		)
+	}
+	if (rlang::is_installed("rstudioapi")) {
+		dir <- testthat::with_mocked_bindings(
+			isAvailable = function(...) FALSE,
+			.package = "rstudioapi",
+			run_create()
+		)
+	} else {
+		dir <- run_create()
+	}
+	expect_equal(
+		normalizePath(getwd()),
+		normalizePath(dir)
+	)
+})
+
 test_that("check_arg_with_agents_options validates option names", {
 	expect_null(check_arg_with_agents_options(NULL))
 	expect_null(check_arg_with_agents_options(list()))
