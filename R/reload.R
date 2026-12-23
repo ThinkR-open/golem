@@ -41,6 +41,12 @@ check_name_consistency <- function(
 	old_dir <- setwd(
 		golem_wd
 	)
+	on.exit(
+		setwd(
+			old_dir
+		),
+		add = TRUE
+	)
 
 	package_name_from_desc <- desc_get(
 		keys = "Package"
@@ -90,10 +96,13 @@ check_name_consistency <- function(
 		for (e in as.list(
 			expr
 		)[-1L]) {
-			codetools::walkCode(
-				e,
-				w
-			)
+			# Skip empty arguments, as in df[, 1]
+			if (!missing(e)) {
+				codetools::walkCode(
+					e,
+					w
+				)
+			}
 		}
 	}
 
@@ -116,10 +125,6 @@ check_name_consistency <- function(
 				)
 			)
 		}
-	)
-
-	setwd(
-		old_dir
 	)
 
 	if (

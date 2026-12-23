@@ -52,6 +52,69 @@ test_that("check_name_consistency works", {
 	})
 })
 
+test_that("check_name_consistency skips empty arguments", {
+	run_quietly_in_a_dummy_golem({
+		write(
+			"first_col <- function(df) df[, 1]",
+			"R/app_config.R",
+			append = TRUE
+		)
+		expect_true(
+			check_name_consistency(
+				"."
+			)
+		)
+		# The code following an empty argument is still checked
+		write(
+			"app_sys_2 <- function(x) x[, system.file(package = 'blabla')]",
+			"R/app_config.R",
+			append = TRUE
+		)
+		expect_error(
+			check_name_consistency(
+				"."
+			),
+			"Package name does not match"
+		)
+	})
+})
+
+test_that("check_name_consistency restores the working directory on error", {
+	dummy_golem <- create_dummy_golem()
+	on.exit(
+		unlink(
+			dummy_golem,
+			TRUE,
+			TRUE
+		),
+		add = TRUE
+	)
+	write(
+		"not valid R code (",
+		file.path(
+			dummy_golem,
+			"R",
+			"app_config.R"
+		),
+		append = TRUE
+	)
+	withr::with_dir(
+		tempdir(),
+		{
+			current_dir <- getwd()
+			expect_error(
+				check_name_consistency(
+					dummy_golem
+				)
+			)
+			expect_equal(
+				getwd(),
+				current_dir
+			)
+		}
+	)
+})
+
 test_that("test document_and_reload", {
 	res <- perform_inside_a_new_golem(function() {
 		file.create(

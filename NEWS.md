@@ -4,6 +4,11 @@
 
 ## Bug fix
 
+- `document_and_reload()` no longer fails with `argument "e" is missing, with
+  no default` when `R/app_config.R` contains a call with an empty argument,
+  such as `df[, 1]`. The working directory is now also restored if checking the
+  package name fails (#1257).
+
 - The `app.R` created by `add_positconnect_file()`, `add_shinyappsio_file()`
   and `add_shinyserver_file()` now calls `run_app()` without the `pkg::`
   prefix. `{rsconnect}` lists the packages to install on the server with
