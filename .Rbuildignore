@@ -33,3 +33,4 @@ README.html
 ^\.lintr$
 ^\.claude$
 ^CLAUDE\.md$
+^\.git-blame-ignore-revs$

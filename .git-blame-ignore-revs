@@ -1,0 +1,12 @@
+# Formatting-only commits for `git blame` to skip. GitHub reads this file
+# automatically; locally run once:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Only list commits whose R code parses to the same expressions before and
+# after.
+
+# style: styler
+753c06cb94d54586850e3878c84b07c929d022a3
+# style: apply air suggestions from format-suggest workflow
+15aca1827c837434bb0b5cb881b815dd7da73d28
+# style: apply air suggestion from format-suggest workflow
+8d46a1d1c3d1af04a49babb09610d25df17e2687
