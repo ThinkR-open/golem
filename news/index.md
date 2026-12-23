@@ -1,5 +1,30 @@
 # Changelog
 
+## golem (development version)
+
+### Bug fix
+
+- The `app.R` created by
+  [`add_positconnect_file()`](https://thinkr-open.github.io/golem/reference/rstudio_deploy.md),
+  [`add_shinyappsio_file()`](https://thinkr-open.github.io/golem/reference/rstudio_deploy.md)
+  and
+  [`add_shinyserver_file()`](https://thinkr-open.github.io/golem/reference/rstudio_deploy.md)
+  now calls `run_app()` without the `pkg::` prefix.
+  [rsconnect](https://rstudio.github.io/rsconnect/) lists the packages
+  to install on the server with
+  [`renv::dependencies()`](https://rstudio.github.io/renv/reference/dependencies.html),
+  which read `pkg::run_app()` as a dependency of the app on itself. As
+  soon as the golem was installed locally from source (e.g. with
+  [`devtools::install()`](https://devtools.r-lib.org/reference/install.html)),
+  [`rsconnect::deployApp()`](https://rstudio.github.io/rsconnect/reference/deployApp.html)
+  failed with “All packages must be installed from a reproducible
+  location” or “Failed to snapshot dependencies with renv”.
+  [`pkgload::load_all()`](https://pkgload.r-lib.org/reference/load_all.html)
+  attaches the exported functions, so `run_app()` is still found. An
+  existing `app.R` is not rewritten: replace `pkg::run_app()` with
+  `run_app()` by hand
+  ([\#1266](https://github.com/ThinkR-open/golem/issues/1266)).
+
 ## golem 1.0.1
 
 CRAN release: 2026-07-07

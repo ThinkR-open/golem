@@ -46,6 +46,13 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="golem-development-version">golem (development version)<a class="anchor" aria-label="anchor" href="#golem-development-version"></a></h2>
+<div class="section level3">
+<h3 id="bug-fix-development-version">Bug fix<a class="anchor" aria-label="anchor" href="#bug-fix-development-version"></a></h3>
+<ul><li>The <code>app.R</code> created by <code><a href="../reference/rstudio_deploy.html">add_positconnect_file()</a></code>, <code><a href="../reference/rstudio_deploy.html">add_shinyappsio_file()</a></code> and <code><a href="../reference/rstudio_deploy.html">add_shinyserver_file()</a></code> now calls <code>run_app()</code> without the <code>pkg::</code> prefix. <a href="https://rstudio.github.io/rsconnect/" class="external-link">rsconnect</a> lists the packages to install on the server with <code><a href="https://rstudio.github.io/renv/reference/dependencies.html" class="external-link">renv::dependencies()</a></code>, which read <code>pkg::run_app()</code> as a dependency of the app on itself. As soon as the golem was installed locally from source (e.g. with <code><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">devtools::install()</a></code>), <code><a href="https://rstudio.github.io/rsconnect/reference/deployApp.html" class="external-link">rsconnect::deployApp()</a></code> failed with “All packages must be installed from a reproducible location” or “Failed to snapshot dependencies with renv”. <code><a href="https://pkgload.r-lib.org/reference/load_all.html" class="external-link">pkgload::load_all()</a></code> attaches the exported functions, so <code>run_app()</code> is still found. An existing <code>app.R</code> is not rewritten: replace <code>pkg::run_app()</code> with <code>run_app()</code> by hand (<a href="https://github.com/ThinkR-open/golem/issues/1266" class="external-link">#1266</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="golem-101">golem 1.0.1<a class="anchor" aria-label="anchor" href="#golem-101"></a></h2><p class="text-muted">CRAN release: 2026-07-07</p>
 <div class="section level3">
 <h3 id="bug-fix-1-0-1">Bug fix<a class="anchor" aria-label="anchor" href="#bug-fix-1-0-1"></a></h3>
