@@ -138,21 +138,23 @@ create_golem <- function(
 	copy_golem_skeleton_and_replace_name(path_to_golem, package_name)
 
 	old <- setwd(path_to_golem)
+	tryCatch(
+		{
+			cli_cat_rule("Running project hook function")
 
-	cli_cat_rule("Running project hook function")
-
-	# TODO fix
-	# for some weird reason test() fails here when using golem::create_golem
-	# and I don't have time to search why rn
-	if (substitute(project_hook) == "golem::project_hook") {
-		project_hook <- getFromNamespace(
-			"project_hook",
-			"golem"
-		)
-	}
-	project_hook(path = path_to_golem, package_name = package_name, ...)
-
-	setwd(old)
+			# TODO fix
+			# for some weird reason test() fails here when using golem::create_golem
+			# and I don't have time to search why rn
+			if (substitute(project_hook) == "golem::project_hook") {
+				project_hook <- getFromNamespace(
+					"project_hook",
+					"golem"
+				)
+			}
+			project_hook(path = path_to_golem, package_name = package_name, ...)
+		},
+		finally = setwd(old)
+	)
 
 	cli_alert_success("All set.")
 
@@ -171,10 +173,11 @@ create_golem <- function(
 
 	if (isTRUE(with_git)) {
 		cli_cat_rule("Initializing git repository")
-		git_output <- system(
-			command = paste("git init", path_to_golem),
-			ignore.stdout = TRUE,
-			ignore.stderr = TRUE
+		git_output <- system2(
+			command = "git",
+			args = c("init", shQuote(path_to_golem)),
+			stdout = FALSE,
+			stderr = FALSE
 		)
 		if (git_output) {
 			cli_alert_danger("Error initializing git repository.")
