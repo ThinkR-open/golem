@@ -64,10 +64,9 @@ add_module <- function(
 	# We now check that:
 	# - The file name has no "mod_" prefix
 	# - The file name has no extension
-	name <- mod_remove(
-		file_path_sans_ext(
-			name
-		)
+	# - The name only holds characters allowed in R names
+	name <- sanitize_module_name(
+		name
 	)
 
 	# Performing the creation inside the pkg root
@@ -507,12 +506,9 @@ use_module_test <- function(
 		),
 		"pkg"
 	)
-	# Remove the extension if any
-	name <- file_path_sans_ext(
-		name
-	)
-	# Remove the "mod_" if any
-	name <- mod_remove(
+	# Remove the extension and the "mod_" if any,
+	# and clean the name like add_module() does
+	name <- sanitize_module_name(
 		name
 	)
 
@@ -721,4 +717,33 @@ mod_remove <- function(
 		)
 	}
 	string
+}
+
+# Same cleaning as add_fct(), but module names keep their case.
+# The name is cleaned behind its "mod_" prefix, so that a leading
+# digit stays as is: "mod_01_home" is a valid name
+sanitize_module_name <- function(
+	name
+) {
+	name <- sanitize_r_name(
+		paste0(
+			"mod_",
+			mod_remove(
+				file_path_sans_ext(
+					name
+				)
+			)
+		),
+		lowercase = FALSE
+	)
+	name <- sub(
+		"^mod_?",
+		"",
+		name
+	)
+	stop_if(
+		name == "",
+		msg = "`name` must contain at least one alphanumeric character."
+	)
+	name
 }

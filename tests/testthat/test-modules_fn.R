@@ -53,6 +53,96 @@ test_that("use_module_test", {
 	})
 })
 
+test_that("add_module sanitizes names and keeps their case", {
+	run_quietly_in_a_dummy_golem({
+		add_module(
+			"my module",
+			open = FALSE,
+			golem_wd = "."
+		)
+		expect_exists(
+			file.path(
+				"R",
+				"mod_my_module.R"
+			)
+		)
+		expect_no_error(
+			parse(
+				file.path(
+					"R",
+					"mod_my_module.R"
+				)
+			)
+		)
+		mod_content <- readLines(
+			file.path(
+				"R",
+				"mod_my_module.R"
+			)
+		)
+		expect_true(
+			any(grepl(
+				"mod_my_module_ui <- function",
+				mod_content,
+				fixed = TRUE
+			))
+		)
+		expect_true(
+			any(grepl(
+				"mod_my_module_server <- function",
+				mod_content,
+				fixed = TRUE
+			))
+		)
+
+		add_module(
+			"Data-Viewer",
+			open = FALSE,
+			golem_wd = "."
+		)
+		expect_exists(
+			file.path(
+				"R",
+				"mod_Data_Viewer.R"
+			)
+		)
+
+		add_module(
+			"01_home",
+			open = FALSE,
+			golem_wd = "."
+		)
+		expect_exists(
+			file.path(
+				"R",
+				"mod_01_home.R"
+			)
+		)
+
+		use_module_test(
+			"my module",
+			golem_wd = ".",
+			open = FALSE
+		)
+		expect_exists(
+			file.path(
+				"tests",
+				"testthat",
+				"test-mod_my_module.R"
+			)
+		)
+
+		expect_error(
+			add_module(
+				"!!!",
+				open = FALSE,
+				golem_wd = "."
+			),
+			regexp = "alphanumeric"
+		)
+	})
+})
+
 test_that("module_template works", {
 	module_template(
 		"mod1",
