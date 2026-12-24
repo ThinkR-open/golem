@@ -107,6 +107,18 @@ test_that("add_module sanitizes names and keeps their case", {
 			)
 		)
 
+		add_module(
+			"01_home",
+			open = FALSE,
+			golem_wd = "."
+		)
+		expect_exists(
+			file.path(
+				"R",
+				"mod_01_home.R"
+			)
+		)
+
 		use_module_test(
 			"my module",
 			golem_wd = ".",

@@ -719,17 +719,27 @@ mod_remove <- function(
 	string
 }
 
-# Same cleaning as add_fct(), but module names keep their case
+# Same cleaning as add_fct(), but module names keep their case.
+# The name is cleaned behind its "mod_" prefix, so that a leading
+# digit stays as is: "mod_01_home" is a valid name
 sanitize_module_name <- function(
 	name
 ) {
 	name <- sanitize_r_name(
-		mod_remove(
-			file_path_sans_ext(
-				name
+		paste0(
+			"mod_",
+			mod_remove(
+				file_path_sans_ext(
+					name
+				)
 			)
 		),
 		lowercase = FALSE
+	)
+	name <- sub(
+		"^mod_?",
+		"",
+		name
 	)
 	stop_if(
 		name == "",
