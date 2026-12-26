@@ -4,10 +4,12 @@
 add_expr_tag <- function(
 	tag
 ) {
-	attr(
-		tag[[1]],
-		"tag"
-	) <- "!expr"
+	for (i in seq_along(tag)) {
+		attr(
+			tag[[i]],
+			"tag"
+		) <- "!expr"
+	}
 	tag
 }
 
