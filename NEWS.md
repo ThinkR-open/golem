@@ -15,6 +15,15 @@
   functions, so `run_app()` is still found. An existing `app.R` is not
   rewritten: replace `pkg::run_app()` with `run_app()` by hand (#1266).
 
+- `amend_golem_config()` (and so `set_golem_name()`, `set_golem_version()`,
+  `set_golem_wd()` and `fill_desc()`) no longer turns the `!expr` values that
+  follow the first one of a config section into plain strings.
+  `add_expr_tag()` only set the `!expr` tag on the first expression of each
+  section, so a second `db_host: !expr Sys.getenv("DB_HOST")` was rewritten as
+  the literal text `Sys.getenv("DB_HOST")`. Every expression is now tagged.
+  `!expr` values nested deeper than one level, and YAML comments, are still not
+  preserved when the config file is rewritten (#1256, @zerafachris).
+
 # golem 1.0.1
 
 ## Bug fix
