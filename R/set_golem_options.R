@@ -51,9 +51,7 @@ set_golem_options <- function(
 	# golem_install_dev_pkg() function
 
 	if (talkative) {
-		cli_cat_rule(
-			"Setting {golem} options in `golem-config.yml`"
-		)
+		cli_cat_rule("Setting {golem} options in `golem-config.yml`")
 	}
 
 	# Let's do this in the order of the
@@ -94,12 +92,8 @@ set_golem_options <- function(
 
 	# This part is for {usethis} and {here}
 	if (talkative) {
-		cli_cat_rule(
-			"Setting {usethis} project as `golem_wd`"
-		)
+		cli_cat_rule("Setting {usethis} project as `golem_wd`")
 	}
 
-	usethis_proj_set(
-		golem_wd
-	)
+	usethis_proj_set(golem_wd)
 }

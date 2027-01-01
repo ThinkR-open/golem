@@ -16,9 +16,7 @@ sanity_check <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	all_R_files <- list.files(
@@ -52,12 +50,7 @@ sanity_check <- function(
 				file,
 				fixed = TRUE
 			)
-			if (
-				length(
-					line_number
-				) >
-					0
-			) {
+			if (length(line_number) > 0) {
 				df <- data.frame(
 					type = "warning",
 					file = file_name,
@@ -76,32 +69,19 @@ sanity_check <- function(
 			}
 		}
 	}
-	if (
-		length(
-			source_markers
-		) >
-			0
-	) {
+	if (length(source_markers) > 0) {
 		if (
-			rlang::is_installed(
-				"rstudioapi"
-			) &&
+			rlang::is_installed("rstudioapi") &&
 				rstudioapi::isAvailable() &&
-				rstudioapi::hasFun(
-					"sourceMarkers"
-				)
+				rstudioapi::hasFun("sourceMarkers")
 		) {
 			rstudioapi::sourceMarkers(
 				"sanity_check",
 				markers = source_markers
 			)
 		}
-		return(
-			source_markers
-		)
+		return(source_markers)
 	} else {
-		cli_alert_success(
-			"Sanity check passed successfully."
-		)
+		cli_alert_success("Sanity check passed successfully.")
 	}
 }

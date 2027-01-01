@@ -47,11 +47,7 @@ fill_desc <- function(
 	author_orcid = NULL,
 	set_options = TRUE
 ) {
-	stopifnot(
-		`'set_options' must be logical` = is.logical(
-			set_options
-		)
-	)
+	stopifnot(`'set_options' must be logical` = is.logical(set_options))
 	stopifnot(
 		`'authors' must be of class 'person'` = inherits(
 			authors,
@@ -71,9 +67,7 @@ fill_desc <- function(
 				author_orcid
 			),
 			is.null,
-			logical(
-				1
-			)
+			logical(1)
 		)
 	)
 
@@ -82,12 +76,7 @@ fill_desc <- function(
 			"The `author_first_name`, `author_last_name`, `author_email` and `author_orcid` parameters of `fill_desc()` are deprecated and will be removed in a future version of {golem}. \nPlease use the `authors` parameter instead.\nSee ?person for more details on how to use it."
 		)
 		# Case 1.1 : old author params are null and authors is empty
-		if (
-			length(
-				authors
-			) ==
-				0
-		) {
+		if (length(authors) == 0) {
 			# We use the old author params to fill the DESCRIPTION file
 			cli_alert_info(
 				"the `authors` argument is empty, using `author_first_name`, `author_last_name`, `author_email` and `author_orcid` to fill the DESCRIPTION file."
@@ -97,9 +86,7 @@ fill_desc <- function(
 				family = author_last_name,
 				email = author_email,
 				role = NULL,
-				comment = c(
-					ORCID = author_orcid
-				)
+				comment = c(ORCID = author_orcid)
 			)
 		} else {
 			# Case 1.2, old author params are null and authors is not empty
@@ -111,9 +98,7 @@ fill_desc <- function(
 	}
 	# the else here is the case 2 : old author params are null and authors is set, we keep the authors as is
 
-	path <- fs_path_abs(
-		pkg
-	)
+	path <- fs_path_abs(pkg)
 
 	desc <- desc_description(
 		file = fs_path(
@@ -121,25 +106,15 @@ fill_desc <- function(
 			"DESCRIPTION"
 		)
 	)
-	desc$set_authors(
-		authors
-	)
+	desc$set_authors(authors)
 
-	desc$del(
-		keys = "Maintainer"
-	)
-	desc$set_version(
-		version = pkg_version
-	)
+	desc$del(keys = "Maintainer")
+	desc$set_version(version = pkg_version)
 	set_golem_version(
 		version = pkg_version,
 		golem_wd = path
 	)
-	desc$set(
-		Package = as.character(
-			pkg_name
-		)
-	)
+	desc$set(Package = as.character(pkg_name))
 	change_app_config_name(
 		name = pkg_name,
 		golem_wd = pkg
@@ -149,12 +124,8 @@ fill_desc <- function(
 		golem_wd = path
 	)
 
-	desc$set(
-		Title = pkg_title
-	)
-	desc$set(
-		Description = pkg_description
-	)
+	desc$set(Title = pkg_title)
+	desc$set(Description = pkg_description)
 	if_not_null(
 		repo_url,
 		desc$set(
@@ -177,17 +148,9 @@ fill_desc <- function(
 
 	cli_alert_success("DESCRIPTION file modified.")
 
-	if (
-		isTRUE(
-			set_options
-		)
-	) {
+	if (isTRUE(set_options)) {
 		set_golem_options()
 	}
 
-	return(
-		invisible(
-			desc
-		)
-	)
+	return(invisible(desc))
 }

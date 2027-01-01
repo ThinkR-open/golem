@@ -16,14 +16,10 @@ expect_shinytag <- function(
 		"to run the tests."
 	)
 	act <- testthat::quasi_label(
-		rlang::enquo(
-			object
-		),
+		rlang::enquo(object),
 		arg = "object"
 	)
-	act$class <- class(
-		object
-	)
+	act$class <- class(object)
 	testthat::expect(
 		"shiny.tag" %in% act$class,
 		sprintf(
@@ -35,9 +31,7 @@ expect_shinytag <- function(
 			)
 		)
 	)
-	invisible(
-		act$val
-	)
+	invisible(act$val)
 }
 
 #' @export
@@ -51,14 +45,10 @@ expect_shinytaglist <- function(
 		version = "3.0.0"
 	)
 	act <- testthat::quasi_label(
-		rlang::enquo(
-			object
-		),
+		rlang::enquo(object),
 		arg = "object"
 	)
-	act$class <- class(
-		object
-	)
+	act$class <- class(object)
 	testthat::expect(
 		"shiny.tag.list" %in% act$class,
 		sprintf(
@@ -70,9 +60,7 @@ expect_shinytaglist <- function(
 			)
 		)
 	)
-	invisible(
-		act$val
-	)
+	invisible(act$val)
 }
 
 #' @export
@@ -92,14 +80,8 @@ expect_html_equal <- function(
 		version = "3.0.0"
 	)
 
-	if (
-		!missing(
-			html
-		)
-	) {
-		message(
-			"`html` is no longer used inside `expect_html_equal()`"
-		)
+	if (!missing(html)) {
+		message("`html` is no longer used inside `expect_html_equal()`")
 	}
 
 	testthat_expect_snapshot(
@@ -128,18 +110,12 @@ expect_running <- function(
 		"to run the tests.",
 		version = "3.0.0"
 	)
-	testthat::skip_if_not_installed(
-		"pkgload"
-	)
-	testthat::skip_if_not_installed(
-		"processx"
-	)
+	testthat::skip_if_not_installed("pkgload")
+	testthat::skip_if_not_installed("processx")
 	testthat::skip_on_cran()
 
 	# Ok for now we'll get back to this
-	testthat::skip_if_not(
-		rlang_is_interactive()
-	)
+	testthat::skip_if_not(rlang_is_interactive())
 
 	# Oh boy using testthat and processx is a mess
 	#
@@ -207,28 +183,15 @@ expect_running <- function(
 		# We are not in RCMDCHECK
 		go_for_pkgload <- TRUE
 	} else {
-		pkg_name <- Sys.getenv(
-			"TESTTHAT_PKG"
-		)
+		pkg_name <- Sys.getenv("TESTTHAT_PKG")
 		go_for_pkgload <- FALSE
 	}
 
-	if (
-		is.null(
-			R_path
-		)
-	) {
-		if (
-			tolower(
-				.Platform$OS.type
-			) ==
-				"windows"
-		) {
+	if (is.null(R_path)) {
+		if (tolower(.Platform$OS.type) == "windows") {
 			r_ <- normalizePath(
 				file.path(
-					Sys.getenv(
-						"R_HOME"
-					),
+					Sys.getenv("R_HOME"),
 					"bin",
 					"R.exe"
 				)
@@ -236,9 +199,7 @@ expect_running <- function(
 		} else {
 			r_ <- normalizePath(
 				file.path(
-					Sys.getenv(
-						"R_HOME"
-					),
+					Sys.getenv("R_HOME"),
 					"bin",
 					"R"
 				)
@@ -275,11 +236,7 @@ expect_running <- function(
 		)
 	}
 
-	Sys.sleep(
-		sleep
-	)
-	testthat::expect_true(
-		shinyproc$is_alive()
-	)
+	Sys.sleep(sleep)
+	testthat::expect_true(shinyproc$is_alive())
 	shinyproc$kill()
 }

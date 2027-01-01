@@ -20,9 +20,7 @@ create_if_needed <- function(
 	content = NULL,
 	overwrite = FALSE
 ) {
-	type <- match.arg(
-		type
-	)
+	type <- match.arg(type)
 
 	# Check if file or dir already exist
 	if (type == "file") {
@@ -87,9 +85,7 @@ ask_golem_creation_file <- function(
 	yesno(
 		sprintf(
 			"The %s %s doesn't exist, create?",
-			basename(
-				path
-			),
+			basename(path),
 			type
 		)
 	)
@@ -101,11 +97,7 @@ replace_word <- function(
 	pattern,
 	replace
 ) {
-	suppressWarnings(
-		tx <- readLines(
-			file
-		)
-	)
+	suppressWarnings(tx <- readLines(file))
 	tx2 <- gsub(
 		pattern = pattern,
 		replacement = replace,
@@ -120,9 +112,7 @@ replace_word <- function(
 remove_comments <- function(
 	file
 ) {
-	lines <- readLines(
-		file
-	)
+	lines <- readLines(file)
 	lines_without_comment <- c()
 	for (line in lines) {
 		lines_without_comment <- append(
@@ -149,9 +139,7 @@ open_or_go_to <- function(
 	open_file
 ) {
 	if (open_file) {
-		rstudioapi_navigateToFile(
-			where
-		)
+		rstudioapi_navigateToFile(where)
 	} else {
 		cli_alert_info(
 			sprintf(
@@ -160,9 +148,7 @@ open_or_go_to <- function(
 			)
 		)
 	}
-	invisible(
-		where
-	)
+	invisible(where)
 }
 
 desc_exist <- function(
@@ -183,14 +169,8 @@ if_not_null <- function(
 	x,
 	...
 ) {
-	if (
-		!is.null(
-			x
-		)
-	) {
-		force(
-			...
-		)
+	if (!is.null(x)) {
+		force(...)
 	}
 }
 
@@ -235,9 +215,7 @@ file_ext <- function(
 utils_menu <- function(
 	...
 ) {
-	utils::menu(
-		...
-	)
+	utils::menu(...)
 }
 yesno <- function(
 	...
@@ -262,9 +240,7 @@ cat_yes_no_or_cancel <- function(
 ) {
 	cat(paste0(..., collapse = ""))
 	c("yes", "no", "cancel")[
-		utils_menu(
-			c("Yes", "No", "Cancel")
-		)
+		utils_menu(c("Yes", "No", "Cancel"))
 	]
 }
 
@@ -286,9 +262,7 @@ is_existing_module <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	stopifnot(
@@ -323,15 +297,10 @@ check_name_length_is_one <- function(
 ) {
 	stop_if(
 		name,
-		~ length(
-			.x
-		) >
-			1,
+		~ length(.x) > 1,
 		sprintf(
 			"`name` should be of length 1. Got %d.",
-			length(
-				name
-			)
+			length(name)
 		)
 	)
 }
@@ -366,9 +335,7 @@ do_if_unquiet <- function(
 			)
 		)
 	) {
-		force(
-			expr
-		)
+		force(expr)
 	}
 }
 
@@ -386,9 +353,7 @@ check_name_syntax <- function(
 			)
 		)
 	) {
-		cli_alert_info(
-			"You set a 'name' that starts with 'mod_'."
-		)
+		cli_alert_info("You set a 'name' that starts with 'mod_'.")
 		cli_alert_info(
 			"This is not necessary as golem will prepend 'mod_' to your module name automatically."
 		)
@@ -415,22 +380,14 @@ signal_arg_is_deprecated <- function(
 	first_arg = "path",
 	second_arg = "golem_wd"
 ) {
-	if (
-		!rlang::is_missing(
-			path
-		)
-	) {
+	if (!rlang::is_missing(path)) {
 		warning(
 			sprintf(
 				"The `%s` argument of `%s()` is deprecated\nand will be removed in a future version of {golem}. \nPlease use the `%s` argument instead.\nNote that the current call to `%s()` will not \nuse the value from `%s` and will read the value\nfrom `%s`.",
 				first_arg,
-				as.character(
-					fun
-				),
+				as.character(fun),
 				second_arg,
-				as.character(
-					fun
-				),
+				as.character(fun),
 				first_arg,
 				second_arg
 			),

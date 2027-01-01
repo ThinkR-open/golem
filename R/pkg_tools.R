@@ -6,9 +6,7 @@ daf_desc <- function(
 ) {
 	signal_arg_is_deprecated(
 		path,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
 	as.character(
 		unlist(
@@ -49,9 +47,7 @@ pkg_name <- function(
 ) {
 	signal_arg_is_deprecated(
 		path,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
 	daf_desc(
 		golem_wd,
@@ -66,9 +62,7 @@ pkg_version <- function(
 ) {
 	signal_arg_is_deprecated(
 		path,
-		fun = as.character(
-			sys.call()[[1]]
-		)
+		fun = as.character(sys.call()[[1]])
 	)
 	daf_desc(
 		golem_wd,

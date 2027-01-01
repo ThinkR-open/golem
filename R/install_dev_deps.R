@@ -55,11 +55,7 @@ install_dev_deps <- function(
 		# If yes, the installation function
 		# will be pak::pkg_install, otherwise
 		# it is install.packages
-		if (
-			rlang::is_installed(
-				"pak"
-			)
-		) {
+		if (rlang::is_installed("pak")) {
 			# We manage the install with {pak}
 			f <- getFromNamespace(
 				"pkg_install",
@@ -70,11 +66,7 @@ install_dev_deps <- function(
 		}
 	}
 
-	if (
-		missing(
-			dev_deps
-		)
-	) {
+	if (missing(dev_deps)) {
 		dev_deps <- getFromNamespace(
 			"dev_deps",
 			"golem"
@@ -82,11 +74,7 @@ install_dev_deps <- function(
 	}
 
 	for (pak in dev_deps) {
-		if (
-			!rlang::is_installed(
-				pak
-			)
-		) {
+		if (!rlang::is_installed(pak)) {
 			f(
 				pak,
 				...
@@ -122,11 +110,7 @@ check_dev_deps_are_installed <- function() {
 		dev_deps,
 		FUN = rlang_is_installed
 	)
-	if (
-		!all(
-			are_installed
-		)
-	) {
+	if (!all(are_installed)) {
 		message(
 			"We noticed that some dev dependencies are not installed.\n",
 			"You can install them with `golem::install_dev_deps()`."

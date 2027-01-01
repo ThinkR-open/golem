@@ -31,20 +31,14 @@ run_dev <- function(
 ) {
 	signal_arg_is_deprecated(
 		pkg,
-		fun = as.character(
-			sys.call()[[1]]
-		),
+		fun = as.character(sys.call()[[1]]),
 		"pkg"
 	)
 	if (save_all) {
 		if (
-			rlang::is_installed(
-				"rstudioapi"
-			) &&
+			rlang::is_installed("rstudioapi") &&
 				rstudioapi::isAvailable() &&
-				rstudioapi::hasFun(
-					"documentSaveAll"
-				)
+				rstudioapi::hasFun("documentSaveAll")
 		) {
 			rstudioapi::documentSaveAll()
 		}
@@ -57,18 +51,10 @@ run_dev <- function(
 	)
 
 	# Stop if it doesn't exists
-	if (
-		file.exists(
-			try_dev
-		)
-	) {
-		run_dev_lines <- readLines(
-			try_dev
-		)
+	if (file.exists(try_dev)) {
+		run_dev_lines <- readLines(try_dev)
 	} else {
-		stop(
-			"Unable to locate the run_dev-file passed via the 'file' argument."
-		)
+		stop("Unable to locate the run_dev-file passed via the 'file' argument.")
 	}
 
 	if (install_required_packages) {
@@ -76,18 +62,12 @@ run_dev <- function(
 			"attachment",
 			force_install = install_required_packages
 		)
-		to_install <- attachment::att_from_rscript(
-			path = try_dev
-		)
+		to_install <- attachment::att_from_rscript(path = try_dev)
 		install_dev_deps(
 			dev_deps = to_install,
 			force_install = install_required_packages
 		)
 	}
 
-	eval(
-		parse(
-			text = run_dev_lines
-		)
-	)
+	eval(parse(text = run_dev_lines))
 }

@@ -9,9 +9,7 @@ add_dockerfile_with_renv_ <- function(
 	FROM = "rocker/verse",
 	AS = "builder",
 	sysreqs = TRUE,
-	repos = c(
-		CRAN = "https://cran.rstudio.com/"
-	),
+	repos = c(CRAN = "https://cran.rstudio.com/"),
 	expand = FALSE,
 	extra_sysreqs = NULL,
 	update_tar_gz = TRUE,
@@ -116,9 +114,7 @@ add_dockerfile_with_renv_ <- function(
 			FROM = tolower(
 				tolower(
 					paste0(
-						get_golem_name(
-							golem_wd = golem_wd
-						),
+						get_golem_name(golem_wd = golem_wd),
 						"_base"
 					)
 				)
@@ -150,9 +146,7 @@ add_dockerfile_with_renv_ <- function(
 	# we use an already built tar.gz file
 	my_dock$COPY(
 		from = paste0(
-			get_golem_name(
-				golem_wd = golem_wd
-			),
+			get_golem_name(golem_wd = golem_wd),
 			"_*.tar.gz"
 		),
 		to = "/app.tar.gz"
@@ -166,9 +160,7 @@ add_dockerfile_with_renv_ <- function(
 		old_version <- list.files(
 			path = output_dir,
 			pattern = paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				"_*.*.tar.gz"
 			),
 			full.names = TRUE
@@ -308,14 +300,10 @@ add_dockerfile_with_renv <- function(
 			port,
 			host,
 			set_golem.app.prod,
-			get_golem_name(
-				golem_wd = golem_wd
-			)
+			get_golem_name(golem_wd = golem_wd)
 		)
 	}
-	base_dock$CMD(
-		dockerfile_cmd
-	)
+	base_dock$CMD(dockerfile_cmd)
 	base_dock
 	base_dock$write(
 		as = file.path(output_dir, "Dockerfile"),
@@ -340,24 +328,18 @@ docker run -p %s:%s %s
 # then go to 127.0.0.1:%s",
 			tolower(
 				paste0(
-					get_golem_name(
-						golem_wd = golem_wd
-					),
+					get_golem_name(golem_wd = golem_wd),
 					"_base"
 				)
 			),
 			tolower(paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				":latest"
 			)),
 			port,
 			port,
 			tolower(paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				":latest"
 			)),
 			port
@@ -369,17 +351,13 @@ docker build -f Dockerfile --progress=plain -t %s .
 docker run -p %s:%s %s
 # then go to 127.0.0.1:%s",
 			tolower(paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				":latest"
 			)),
 			port,
 			port,
 			tolower(paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				":latest"
 			)),
 			port
@@ -446,9 +424,7 @@ add_dockerfile_with_renv_shinyproxy <- function(
 		set_golem.app.prod = set_golem.app.prod,
 		dockerfile_cmd = sprintf(
 			"R -e \"options('shiny.port'=3838,shiny.host='0.0.0.0',golem.app.prod=%2$s);library(%1$s);%1$s::run_app()\"",
-			get_golem_name(
-				golem_wd = golem_wd
-			),
+			get_golem_name(golem_wd = golem_wd),
 			set_golem.app.prod
 		),
 		...
@@ -507,9 +483,7 @@ add_dockerfile_with_renv_heroku <- function(
 		set_golem.app.prod = set_golem.app.prod,
 		dockerfile_cmd = sprintf(
 			"R -e \"options('shiny.port'=$PORT,shiny.host='0.0.0.0',golem.app.prod=%2$s);library(%1$s);%1$s::run_app()\"",
-			get_golem_name(
-				golem_wd = golem_wd
-			),
+			get_golem_name(golem_wd = golem_wd),
 			set_golem.app.prod
 		),
 		...
@@ -520,12 +494,8 @@ add_dockerfile_with_renv_heroku <- function(
 		"-",
 		sprintf(
 			"%s-%s",
-			get_golem_name(
-				golem_wd = golem_wd
-			),
-			get_golem_version(
-				golem_wd = golem_wd
-			)
+			get_golem_name(golem_wd = golem_wd),
+			get_golem_version(golem_wd = golem_wd)
 		)
 	)
 
@@ -542,9 +512,7 @@ add_dockerfile_with_renv_heroku <- function(
 		sprintf(
 			"docker build -f Dockerfile_base --progress=plain -t %s .",
 			paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				"_base"
 			)
 		)
@@ -554,9 +522,7 @@ add_dockerfile_with_renv_heroku <- function(
 		sprintf(
 			"docker build -f Dockerfile --progress=plain -t %s .\n",
 			paste0(
-				get_golem_name(
-					golem_wd = golem_wd
-				),
+				get_golem_name(golem_wd = golem_wd),
 				":latest"
 			)
 		)
@@ -565,23 +531,13 @@ add_dockerfile_with_renv_heroku <- function(
 	write_there("Then, to push on heroku:\n")
 
 	write_there("heroku container:login")
-	write_there(
-		sprintf("heroku create %s", apps_h)
-	)
-	write_there(
-		sprintf("heroku container:push web --app %s", apps_h)
-	)
-	write_there(
-		sprintf("heroku container:release web --app %s", apps_h)
-	)
-	write_there(
-		sprintf("heroku open --app %s\n", apps_h)
-	)
+	write_there(sprintf("heroku create %s", apps_h))
+	write_there(sprintf("heroku container:push web --app %s", apps_h))
+	write_there(sprintf("heroku container:release web --app %s", apps_h))
+	write_there(sprintf("heroku open --app %s\n", apps_h))
 	write_there("> Be sure to have the heroku CLI installed.")
 
-	write_there(
-		sprintf("> You can replace %s with another app name.", apps_h)
-	)
+	write_there(sprintf("> You can replace %s with another app name.", apps_h))
 
 	# The open is deported here just to be sure
 	# That we open the README once it has been populated

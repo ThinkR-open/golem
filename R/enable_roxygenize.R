@@ -13,14 +13,10 @@ enable_roxygenize <- function(
 	cli_alert_info(
 		sprintf(
 			"Reading %s content.",
-			basename(
-				path
-			)
+			basename(path)
 		)
 	)
-	source <- yaml::read_yaml(
-		file = path
-	)
+	source <- yaml::read_yaml(file = path)
 	cli_alert_info("Enable roxygen2.")
 	source[["PackageRoxygenize"]] <- "rd,collate,namespace"
 	yaml::write_yaml(
@@ -28,7 +24,5 @@ enable_roxygenize <- function(
 		file = path
 	)
 
-	cli_alert_success(
-		"Done."
-	)
+	cli_alert_success("Done.")
 }
