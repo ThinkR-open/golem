@@ -68,11 +68,13 @@ Functions from suggested packages (cli, fs, usethis, etc.) are wrapped in `boots
 ## Testing
 
 - **Framework:** testthat edition 3
-- **Key test helpers** (in `tests/testthat/setup.R`):
+- **Key test helpers** (in `tests/testthat/helper-*.R`, also available after
+  `devtools::load_all()`):
   - `perform_inside_a_new_golem(fun)` — runs `fun` inside a fresh golem project in an isolated `callr` session
   - `run_quietly_in_a_dummy_golem(expr)` — creates a temporary golem project, runs `expr` inside it with `withr::with_dir`, cleans up after
   - `create_dummy_golem()` — creates a throwaway golem in tempdir
-  - `expect_exists(path)` — asserts file exists
+  - `expect_exists(path)` — asserts file exists (`helper-expect.R`)
+  - `where_am_i_testing_from()` — detects the test runner (`helper-env.R`)
 - Tests use `callr` for process isolation and `withr` for temporary state
 - Snapshot tests live in `tests/testthat/_snaps/`
 
